@@ -339,13 +339,13 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
 
   const UI = {
     en: {title: "Mahdia Toubal portfolio", all: "All", details: "Details",
-         th: {llm: "LLMs and agents", rl: "Reinforcement learning", data: "Data", cv: "Computer vision"},
+         th: {llm: "LLMs and agents", rl: "Reinforcement learning", data: "Data", ds: "Distributed systems", cv: "Computer vision"},
          sk: ["Machine learning", "LLMs and agents", "Data", "Infrastructure"], mas: "Multi-agent systems",
          chart: "Pickups by hour of day, peaking at 18:00", hr: i => String(i).padStart(2, "0") + ":00",
          pick: v => (v / 1e6).toFixed(2) + " million pickups",
          vid: "MOSAIC Lab: Federated intelligence across the cloud, edge and extreme edge"},
     fr: {title: "Mahdia Toubal, portfolio", all: "Tous", details: "Détails",
-         th: {llm: "LLM et agents", rl: "Apprentissage par renforcement", data: "Données", cv: "Vision par ordinateur"},
+         th: {llm: "LLM et agents", rl: "Apprentissage par renforcement", data: "Données", ds: "Systèmes distribués", cv: "Vision par ordinateur"},
          sk: ["Machine learning", "LLM et agents", "Données", "Infrastructure"], mas: "Systèmes multi-agents",
          chart: "Prises en charge par heure de la journée, pic à 18 h", hr: i => i + " h",
          pick: v => (v / 1e6).toFixed(2).replace(".", ",") + " millions de prises en charge",
@@ -388,6 +388,13 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
      fr: {when: "Lyon 1 · 2026", title: "Demande de taxis à New York avec Spark, en batch et en streaming",
           sum: "Un pipeline PySpark sur 119 millions de courses de taxis jaunes (2022–2024), étendu au streaming avec Kafka et Spark Structured Streaming.",
           more: ["Nettoyage, validation, jointure des zones et demande par zone, heure et jour de la semaine.", "Rejeu en streaming avec fenêtres de 15 minutes, watermarks et déduplication pour repérer les zones au-dessus de leur moyenne historique.", "Heure la plus chargée sur trois ans : 18 h, avec 8,46 millions de prises en charge."], lk: ["Code et rapport"]}},
+    {th: ["ds"], stack: ["gRPC", "Protocol Buffers", "Python", "Node.js", "AWS EC2"], urls: ["https://github.com/miaa-T/Minimal-Federated-Learning-Framework-Using-gRPC"],
+     en: {when: "Lyon 1 · 2026", title: "Federated learning over gRPC",
+          sum: "Two hospitals train one model without sharing patient data. The coordinator, a journal and the participants are separate gRPC services in Python and Node.js, with FedAvg aggregation.",
+          more: ["Crash recovery: every state change goes to an append-only journal first, so a restarted coordinator resumes the same job at the same round.", "The federated model reaches the same error as one trained on all the data pooled together.", "Team project of four. I wrote most of the code: the coordinator and journal, the Node.js participant and the crash tests. Deployed on AWS EC2."], lk: ["Code and slides"]},
+     fr: {when: "Lyon 1 · 2026", title: "Apprentissage fédéré sur gRPC",
+          sum: "Deux hôpitaux entraînent un même modèle sans partager leurs données patients. Le coordinateur, un journal et les participants sont des services gRPC séparés, en Python et Node.js, avec agrégation FedAvg.",
+          more: ["Reprise après panne : chaque changement d’état est d’abord écrit dans un journal d’événements, si bien qu’un coordinateur redémarré reprend le même job au même tour.", "Le modèle fédéré atteint la même erreur qu’un modèle entraîné sur toutes les données réunies.", "Projet en équipe de quatre. J’ai écrit l’essentiel du code : le coordinateur et le journal, le participant Node.js et les tests de panne. Déployé sur AWS EC2."], lk: ["Code et présentation"]}},
     {th: ["rl", "llm"], stack: ["Stable-Baselines3", "Prophet", "Claude API", "FastAPI"], urls: [],
      en: {when: "ESI Algiers · 2026", title: "Climate questions answered by an RL agent and an LLM",
           sum: "An LLM turns a question about the Algiers climate into a structured task; a PPO agent picks which tools to run, and the LLM writes the answer.",
@@ -418,7 +425,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
     ["Python", "PyTorch", "TensorFlow", "scikit-learn", "Hugging Face Transformers", "PEFT / LoRA", "Stable-Baselines3", "OpenCV", "YOLOv8"],
     ["RAG", "FAISS", "LangChain", "LangGraph", "@mas", "Claude API"],
     ["SQL", "pandas", "NumPy", "Apache Spark", "Kafka", "Prophet", "R", "PostgreSQL", "MongoDB"],
-    ["Docker", "Kubernetes", "Prometheus", "NVIDIA Jetson", "AWS", "FastAPI", "Linux", "Git"]
+    ["Docker", "Kubernetes", "gRPC", "Prometheus", "NVIDIA Jetson", "AWS", "FastAPI", "Linux", "Git"]
   ];
 
   const tabs = document.getElementById("tabs"), img = document.getElementById("figimg"), cap = document.getElementById("figcap");
