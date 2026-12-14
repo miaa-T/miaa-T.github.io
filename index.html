@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahdia Toubal portfolio</title>
-<meta name="claude:search" content="A clean, professional portfolio for an AI and machine learning student, in navy and teal on white. It opens with a short introduction and a featured thesis figure, then a logo row of universities and employers, a featured project section with switchable figures and a lab video, filterable project cards with expandable details, an experience and education timeline, and grouped skills. Also called a CV site or personal homepage.">
+<meta name="claude:search" content="A clean, professional portfolio for an AI and machine learning student, in navy and teal on white. It opens with a short introduction beside a portrait photo, then a logo row of universities and employers, a featured project section with switchable figures and a lab video, filterable project cards with expandable details, an experience and education timeline, and grouped skills. Also called a CV site or personal homepage.">
 <meta name="description" content="Mahdia Toubal, MSc student in AI and data at Université Lyon 1. Reinforcement learning, LLMs and edge AI. Open to AI/ML internships from early March 2027.">
 <meta property="og:title" content="Mahdia Toubal, AI/ML portfolio">
+<meta property="og:image" content="https://miaa-t.github.io/photo.jpg">
 <meta property="og:description" content="Reinforcement learning, LLMs and edge AI. Open to AI/ML internships from early March 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,14 +49,12 @@ nav .links a:hover,nav .links a.on{color:var(--navy);border-bottom-color:var(--t
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 
 .hero{padding-block:clamp(48px,7vw,96px) clamp(40px,5vw,64px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
-.avatar{width:84px;height:84px;border-radius:50%;background:var(--band);color:var(--band-ink);display:grid;place-items:center;font-weight:600;font-size:28px;margin-bottom:22px;object-fit:cover}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
 .role{color:var(--teal);font-weight:600;font-size:clamp(17px,1.8vw,20px);margin:12px 0 18px}
 .avail{display:inline-flex;align-items:center;gap:10px;background:var(--tint);color:var(--navy);padding:9px 14px;border-radius:8px;font-weight:500;font-size:15px;margin:4px 0 24px}
 .avail i{width:9px;height:9px;border-radius:50%;background:#2fa36b;box-shadow:0 0 0 4px color-mix(in srgb,#2fa36b 25%,transparent)}
-.showcase{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;box-shadow:0 20px 50px -24px rgb(23 50 77/.35)}
-.showcase img{border-radius:8px;background:#fff}
-.showcase p{font-size:14px;color:var(--gray);margin:12px 4px 2px}
+.portrait{margin:0;justify-self:end;width:100%;max-width:360px}
+.portrait img{aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:1px solid var(--rule);box-shadow:0 24px 50px -28px rgb(23 50 77/.45)}
 
 .logos{border-block:1px solid var(--rule);padding-block:26px}
 .logos .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
@@ -141,7 +140,7 @@ details li{margin-bottom:6px}
 footer{background:var(--band);color:var(--band-mute);font-size:14px;border-top:1px solid rgb(255 255 255/.12)}
 footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
-@media(max-width:900px){.hero .wrap,.featured .grid2,.video,.cv{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .wrap,.featured .grid2,.video,.cv{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;justify-self:start;max-width:150px}.portrait img{aspect-ratio:1;border-radius:50%;object-position:50% 12%}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.stats b{font-size:24px}}
 @media(max-width:420px){.skills{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -157,7 +156,6 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <div class="avatar" aria-hidden="true">MT</div>
     <h1>Mahdia Toubal</h1>
     <p class="role">MSc student in AI and data · reinforcement learning, LLMs, edge AI</p>
     <p>Final-year MSc student in Data and Intelligence for Smart Systems at Université Claude Bernard Lyon 1, with an engineering degree in computer science from ESI Algiers. I design learning systems and test them where they run: my master's thesis for ESI, carried out at Ruhr University Bochum, put a reinforcement-learning controller on a real cluster of NVIDIA Jetson boards.</p>
@@ -168,10 +166,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
       <a class="btn" href="https://github.com/miaa-T">GitHub</a>
     </div>
   </div>
-  <a class="showcase" href="#featured" style="text-decoration:none">
-    <img src="figures/architecture.png" width="1536" height="1024" alt="Master's thesis architecture: a cloud management plane, a near-edge control host running the orchestration policy, and worker boards running inference containers">
-    <p>Master's thesis (engineering degree, ESI Algiers): a masked PPO controller decides where AI services run on an edge cluster.</p>
-  </a>
+  <figure class="portrait"><img src="photo.jpg" width="608" height="760" alt="Mahdia Toubal"></figure>
 </div></header>
 
 <div class="logos"><div class="wrap">
@@ -204,7 +199,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
     </div>
     <div>
       <div class="tabs" role="tablist" aria-label="Master's thesis figures" id="tabs"></div>
-      <figure class="fig"><img id="figimg" src="figures/sim-vs-hardware.png" width="1300" height="857" alt=""><figcaption id="figcap"></figcaption></figure>
+      <figure class="fig"><img id="figimg" src="figures/architecture.png" width="1536" height="1024" alt=""><figcaption id="figcap"></figcaption></figure>
     </div>
   </div>
   <div class="video">
@@ -273,9 +268,9 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
 {
   /* thesis figures */
   const FIG = [
+    ["Architecture", "figures/architecture.png", 1536, 1024, "Where the policy sits: on the near-edge control host, deciding for one site, with telemetry from the worker boards."],
     ["Simulation vs hardware", "figures/sim-vs-hardware.png", 1300, 857, "Predicted versus measured reward per policy and workload. Most points sit below the diagonal: the simulator was optimistic, mainly because of cold image pulls."],
-    ["Training", "figures/training.png", 1395, 533, "PPO training and validation reward across eight independently trained seeds, over 12 million transitions."],
-    ["Architecture", "figures/architecture.png", 1536, 1024, "Where the policy sits: on the near-edge control host, deciding for one site, with telemetry from the worker boards."]
+    ["Training", "figures/training.png", 1395, 533, "PPO training and validation reward across eight independently trained seeds, over 12 million transitions."]
   ];
   const tabs = document.getElementById("tabs"), img = document.getElementById("figimg"), cap = document.getElementById("figcap");
   tabs.innerHTML = FIG.map((f, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${f[0]}</button>`).join("");
