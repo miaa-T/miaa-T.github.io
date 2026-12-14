@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahdia Toubal portfolio</title>
+<meta name="claude:search" content="A personal portfolio page for an AI and machine learning student, laid out like a metro map: a route of stations shows education and experience, and a vertical line links the selected projects. Projects cover reinforcement learning on edge hardware, LLM fine-tuning, Spark data pipelines and multi-agent LLM tools. Also called a CV site or personal homepage.">
+<meta name="description" content="Mahdia Toubal, MSc student in AI and data (Université Lyon 1). Reinforcement learning, LLMs and the systems that run them. Looking for an AI/ML internship from 15 March 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#eef0f3);--mute:light-dark(#4a4f57,#a9b0ba);
+  --rule:light-dark(#e4e6ea,#262b33);--panel:light-dark(#f5f6f8,#161a21);
+  --red:#e6261f;--blue:light-dark(#0a5cff,#5b8fff);--amber:#ffb400;--green:#00a05a;--line:light-dark(#111111,#eef0f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,52px);font-weight:800}
+h2{font-size:clamp(28px,4vw,36px);font-weight:800;margin-bottom:24px}
+h3{font-size:21px;font-weight:800;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:10px max(5vw,16px)}
+nav b{margin-right:auto;font-weight:800}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-weight:600}
+nav a:hover{color:var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.lead{font-size:19px;color:var(--mute);margin-top:16px}
+.avail{display:inline-block;margin:8px 0 20px;padding:8px 14px;border-radius:999px;background:var(--amber);color:#111;font-weight:800}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);color:var(--ink);font-weight:800;text-decoration:none}
+.btn.main{background:var(--line);color:var(--bg)}
+.map svg{width:100%;max-width:420px;margin:0 auto;display:block}
+.map text{fill:var(--ink);font-family:Figtree,system-ui,sans-serif}
+.map .t{font-size:17px;font-weight:800}.map .s{font-size:14px;fill:var(--mute)}
+.map .st{fill:var(--bg);stroke:var(--line);stroke-width:4}
+.map .seg{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.work{position:relative;border-left:8px solid var(--line);margin-left:10px;padding-left:28px;display:grid;gap:44px}
+.work article{position:relative}
+.work article::before{content:"";position:absolute;left:-47px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--c,var(--line))}
+.meta{color:var(--mute);font-size:15px;margin:6px 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.tags li{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--panel)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-weight:600}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.figs div{border-top:6px solid var(--red);padding-top:8px}
+.figs b{display:block;font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1}
+.figs span{font-size:14px;color:var(--mute)}
+figure{margin:0;background:#fff;border-radius:8px;padding:12px}
+figcaption{color:#4a4f57;font-size:14px;margin-top:8px}
+.hours{display:flex;align-items:flex-end;gap:3px;height:120px;margin:16px 0 4px;max-width:560px}
+.hours i{flex:1;background:var(--amber);border-radius:2px 2px 0 0}
+.hours i.pk{background:var(--red)}
+.axis{display:flex;justify-content:space-between;max-width:560px;font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.list b{display:block}
+.list span{color:var(--mute);font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.skills p{margin:0}
+footer{border-top:8px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+@media(max-width:820px){.hero,.feature,.cols,.skills{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>Mahdia Toubal</b>
+  <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
+  <a href="https://www.linkedin.com/in/mahdia-toubal/">LinkedIn</a><a href="https://github.com/miaa-T">GitHub</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Mahdia Toubal</h1>
+    <p class="lead">MSc student in Data and Intelligence for Smart Systems at Université Lyon 1, with an engineering degree in computer science from ESI Algiers. I work on reinforcement learning, LLMs, and the systems needed to run them on real hardware.</p>
+    <span class="avail">Looking for an AI/ML internship from 15 March 2027</span>
+    <div class="btns">
+      <a class="btn main" href="#work">Selected work</a>
+      <a class="btn" href="https://www.linkedin.com/in/mahdia-toubal/">LinkedIn</a>
+      <a class="btn" href="https://github.com/miaa-T">GitHub</a>
+    </div>
+  </div>
+  <div class="map" aria-label="Route map of studies and experience, 2020 to 2027">
+    <svg viewBox="0 0 360 580" role="img">
+      <title>Route from ESI Algiers in 2020 to an internship in March 2027</title>
+      <path class="seg" stroke="var(--amber)" d="M30 40 V130 L80 180 V200"/>
+      <path class="seg" stroke="var(--green)" d="M80 200 V264"/>
+      <path class="seg" stroke="var(--blue)" d="M80 264 V328"/>
+      <path class="seg" stroke="var(--red)" d="M80 328 V350 L30 400 V410"/>
+      <path class="seg" stroke="var(--blue)" d="M30 410 V474"/>
+      <path class="seg" stroke="var(--line)" stroke-dasharray="2 18" d="M30 474 V540"/>
+      <g id="stations"></g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <div class="work">
+
+    <article style="--c:var(--red)">
+      <div class="feature">
+        <div>
+          <h3>Reinforcement-learning orchestration of AI services on edge hardware</h3>
+          <p class="meta">Engineering thesis · Ruhr University Bochum, Germany · 2025–2026</p>
+          <p>An edge cluster runs four inference services, each with light, medium and heavy model variants. I built a masked PPO policy that decides where each service runs, which variant it uses and when a migration is worth the interruption. Hard constraints (memory, GPU, keeping personal data off the cloud, cooldowns) sit in an action mask, not in the reward.</p>
+          <p>The simulator and the live Kubernetes cluster share one decision interface, so the same policy runs on both. I calibrated the simulator on the boards, then tested every policy on the physical cluster.</p>
+          <div class="figs">
+            <div><b>+6%</b><span>reward over the best heuristic in simulation (20 scenarios, 8 seeds)</span></div>
+            <div><b>48</b><span>runs of about 100 minutes on 5 NVIDIA Jetson boards</span></div>
+            <div><b>97</b><span>actions per decision, about two thirds masked as illegal</span></div>
+          </div>
+          <ul class="tags"><li>MaskablePPO</li><li>Stable-Baselines3</li><li>Gymnasium</li><li>Kubernetes (K3s)</li><li>Prometheus</li><li>NVIDIA Jetson</li></ul>
+          <div class="links"><a href="https://github.com/miaa-T/rl-edge-orchestration">Write-up and results</a><a href="https://github.com/miaa-T/rl-edge-orchestration/blob/main/docs/dissertation.pdf">Dissertation (PDF)</a></div>
+        </div>
+        <figure>
+          <img src="figures/sim-vs-hardware.png" width="1300" height="857" alt="Scatter plot of predicted versus measured reward per policy and workload; most points fall below the diagonal">
+          <figcaption>Measured reward fell below the simulator's prediction in 38 of 48 runs. Cold image pulls were the main cause: the GPU image took about 16 minutes to pull.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article style="--c:var(--blue)">
+      <h3>Where does forgetting live? Catastrophic forgetting in LLM fine-tuning</h3>
+      <p class="meta">Team project of three · Université Lyon 1 · November 2026, in progress</p>
+      <p>We fine-tune Qwen2.5-1.5B-Instruct on medical questions with LoRA, measure how much general ability it loses, and compare fixes: replay, model merging and retrieval (RAG). We also look at which layers change the most, attention or MLP, lower or upper.</p>
+      <ul class="tags"><li>PyTorch</li><li>Hugging Face Transformers</li><li>PEFT / LoRA</li><li>lm-evaluation-harness</li><li>FAISS</li></ul>
+      <div class="links"><a href="https://github.com/miaa-T/MLTA">Code</a></div>
+    </article>
+
+    <article style="--c:var(--amber)">
+      <h3>NYC taxi demand with Spark, batch and streaming</h3>
+      <p class="meta">Université Lyon 1 · November–December 2026</p>
+      <p>A PySpark and Spark SQL pipeline over 119,136,044 yellow-taxi trips from 2022 to 2024: cleaning, validation, joins with the zone table, and demand by zone, hour and weekday. The second part replays pickups through Kafka into Spark Structured Streaming, with 15-minute windows, watermarks and deduplication, to flag zones running above their historical average.</p>
+      <p><b>Pickups by hour of day, 2022–2024.</b> The peak is 18:00, with 8.46 million pickups.</p>
+      <div class="hours" id="hours" role="img" aria-label="Pickups by hour of day: lowest at 4:00, rising through the day to a peak at 18:00"></div>
+      <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+      <ul class="tags"><li>PySpark</li><li>Spark SQL</li><li>Structured Streaming</li><li>Kafka</li><li>Docker</li></ul>
+      <div class="links"><a href="https://github.com/miaa-T/nyc-taxi-volume">Code and report</a></div>
+    </article>
+
+    <article style="--c:var(--red)">
+      <h3>Climate question answering with an RL agent and an LLM</h3>
+      <p class="meta">Course project, Machine Learning Applications · ESI Algiers · January 2026</p>
+      <p>An LLM turns a question about the Algiers climate into a structured task. A PPO agent picks which tools to run (Prophet forecasts of temperature and evapotranspiration, statistics, charts, a report), and the LLM writes the answer. Served through FastAPI and Streamlit.</p>
+      <ul class="tags"><li>Stable-Baselines3</li><li>Prophet</li><li>Claude API</li><li>LangGraph</li><li>FastAPI</li></ul>
+    </article>
+
+    <article style="--c:var(--blue)">
+      <h3>Multi-agent LLM workspace</h3>
+      <p class="meta">Freelance · TuraLabs with Qamia · June–September 2025</p>
+      <p>A platform where specialised LLM agents (architect, developers, tester, summariser) debate a research question, then propose code into a shared editor, with retrieval, in-browser Git versioning and generated unit tests.</p>
+      <ul class="tags"><li>Claude API</li><li>RAG</li><li>TypeScript</li><li>React</li><li>Node.js</li></ul>
+      <div class="links"><a href="https://github.com/miaa-T/LLMsChat">Research council</a><a href="https://github.com/miaa-T/EXPLLMS">Code workspace</a></div>
+    </article>
+
+    <article style="--c:var(--green)">
+      <h3>IRCHAD: indoor navigation for visually impaired people</h3>
+      <p class="meta">Team project · ESI Algiers · February–June 2025</p>
+      <p>Floor plans extracted with OpenCV, obstacle detection with YOLOv8, IoT sensors over MQTT, and voice and haptic guidance in an Android app.</p>
+      <ul class="tags"><li>OpenCV</li><li>YOLOv8</li><li>Kotlin</li><li>ESP32</li><li>MQTT</li></ul>
+    </article>
+
+  </div>
+</div></section>
+
+<section class="band" id="experience" style="background:var(--panel)"><div class="wrap cols">
+  <div>
+    <h2>Experience</h2>
+    <ul class="list">
+      <li><b>AI research intern, RL-based service orchestration</b><span>Ruhr University Bochum, Germany (Erasmus+) · 2025–2026</span></li>
+      <li><b>AI developer (freelance), multi-agent LLM platform</b><span>TuraLabs with Qamia, remote · June–September 2025</span></li>
+      <li><b>Deep learning research intern</b><span>New York University Abu Dhabi, remote · July–October 2024 · performance models for the Tiramisu compiler's cost model</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Education</h2>
+    <ul class="list">
+      <li><b>MSc Computer Science, Data and Intelligence for Smart Systems</b><span>Université Claude Bernard Lyon 1 · 2026–2027</span></li>
+      <li><b>Engineering degree in computer science</b><span>ESI Algiers · 2020–2026</span></li>
+      <li><b>Global UGRAD exchange, AI and databases (GPA 3.83/4)</b><span>Ball State University, USA · spring 2024</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <p><b>Machine learning:</b> PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, PEFT/LoRA, Stable-Baselines3, OpenCV, YOLOv8, Prophet</p>
+    <p><b>LLMs and agents:</b> RAG, FAISS, LangChain, LangGraph, multi-agent systems, Claude API</p>
+    <p><b>Data:</b> Python, SQL, R, Pandas, NumPy, Apache Spark (PySpark), Kafka</p>
+    <p><b>Infrastructure:</b> Docker, Kubernetes, Linux, AWS, FastAPI, Prometheus, PostgreSQL, MongoDB, Git</p>
+    <p><b>Languages:</b> Arabic (native), French and English (advanced)</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <b>Mahdia Toubal</b>
+  <a href="https://www.linkedin.com/in/mahdia-toubal/">LinkedIn</a>
+  <a href="https://github.com/miaa-T">GitHub</a>
+  <span style="color:var(--mute)">Villeurbanne, France</span>
+</div></footer>
+
+<script>
+{
+  const st = [
+    [30, 40, "ESI Algiers", "Engineering degree · 2020"],
+    [30, 104, "Ball State University", "Exchange, USA · 2024"],
+    [80, 200, "NYU Abu Dhabi", "Deep learning internship · 2024"],
+    [80, 264, "IRCHAD", "YOLOv8 navigation aid · 2025"],
+    [80, 328, "TuraLabs", "Multi-agent LLM platform · 2025"],
+    [30, 410, "Ruhr University Bochum", "RL thesis on edge hardware · 2026"],
+    [30, 474, "Université Lyon 1", "MSc · 2026–2027"],
+    [30, 540, "Internship", "From 15 March 2027"]
+  ];
+  const ns = "http://www.w3.org/2000/svg";
+  const g = document.getElementById("stations");
+  st.forEach(([x, y, t, s], i) => {
+    const last = i === st.length - 1;
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", last ? 12 : 9);
+    c.setAttribute("class", "st");
+    if (last) c.style.stroke = "var(--amber)", c.style.strokeWidth = 6;
+    const a = document.createElementNS(ns, "text");
+    a.setAttribute("x", 112); a.setAttribute("y", y - 2); a.setAttribute("class", "t"); a.textContent = t;
+    const b = document.createElementNS(ns, "text");
+    b.setAttribute("x", 112); b.setAttribute("y", y + 16); b.setAttribute("class", "s"); b.textContent = s;
+    g.append(c, a, b);
+  });
+
+  const h = [3383411,2229851,1471525,971169,681496,742916,1734058,3317898,4525660,5049150,5491907,5965952,6481818,6683486,7159191,7360770,7394192,8062739,8457664,7548235,6700421,6660509,6160624,4883739];
+  const max = Math.max(...h);
+  document.getElementById("hours").innerHTML = h.map((v, i) =>
+    `<i class="${v === max ? "pk" : ""}" style="height:${(v / max * 100).toFixed(1)}%" title="${String(i).padStart(2, "0")}:00 · ${(v / 1e6).toFixed(2)} million"></i>`).join("");
+}
+</script>
+</body>
+</html>
