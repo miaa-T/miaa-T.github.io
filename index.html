@@ -138,6 +138,8 @@ details li{margin-bottom:6px}
 .contact{background:var(--band);color:var(--band-ink)}
 .contact h2{color:#fff}
 .contact p{color:var(--band-mute)}
+.contact .cvl{margin-top:6px}
+.contact .cvl a{color:#fff;text-underline-offset:3px}
 .contact .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 .contact .btn{border-color:#fff;color:#fff}
 .contact .btn.solid{background:#fff;color:#17324d}
@@ -169,6 +171,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
       <a class="btn solid" href="#projects" data-i18n="hero.view">View projects</a>
       <a class="btn" href="https://www.linkedin.com/in/mahdia-toubal/">LinkedIn</a>
       <a class="btn" href="https://github.com/miaa-T">GitHub</a>
+      <a class="btn" href="cv/CV_TOUBAL_Mahdia_EN.pdf" type="application/pdf" data-i18n-attr="href:cv.href">CV (PDF)</a>
     </div>
   </div>
   <figure class="portrait"><img src="photo.jpg" width="608" height="760" alt="Mahdia Toubal"></figure>
@@ -261,9 +264,10 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <div><h2>Contact</h2><p data-i18n="contact.p">LinkedIn is the quickest way to reach me.</p></div>
+  <div><h2>Contact</h2><p data-i18n="contact.p">LinkedIn is the quickest way to reach me.</p><p class="cvl" data-i18n="contact.cv">CV in PDF: <a href="cv/CV_TOUBAL_Mahdia_EN.pdf" type="application/pdf">English</a> · <a href="cv/CV_TOUBAL_Mahdia_FR.pdf" type="application/pdf" hreflang="fr">French</a></p></div>
   <div class="btns">
     <a class="btn solid" href="https://www.linkedin.com/in/mahdia-toubal/" data-i18n="contact.btn">Message me on LinkedIn</a>
+    <a class="btn" href="cv/CV_TOUBAL_Mahdia_EN.pdf" type="application/pdf" data-i18n-attr="href:cv.href">CV (PDF)</a>
     <a class="btn" href="https://github.com/miaa-T">GitHub</a>
   </div>
 </div></section>
@@ -332,6 +336,8 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
     "skills.lang": "<b style=\"color:var(--navy)\">Langues :</b> arabe (langue maternelle), français (avancé), anglais (avancé).",
     "contact.p": "LinkedIn est le moyen le plus rapide de me joindre.",
     "contact.btn": "M’écrire sur LinkedIn",
+    "contact.cv": "CV en PDF : <a href=\"cv/CV_TOUBAL_Mahdia_FR.pdf\" type=\"application/pdf\">français</a> · <a href=\"cv/CV_TOUBAL_Mahdia_EN.pdf\" type=\"application/pdf\" hreflang=\"en\">anglais</a>",
+    "cv.href": "cv/CV_TOUBAL_Mahdia_FR.pdf",
     "foot.upd": "Mis à jour en décembre 2026"
   };
   /* French spacing: a non-breaking space before : ; ? ! */
