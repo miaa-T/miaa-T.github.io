@@ -4,248 +4,401 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahdia Toubal portfolio</title>
-<meta name="claude:search" content="A personal portfolio page for an AI and machine learning student, laid out like a metro map: a route of stations shows education and experience, and a vertical line links the selected projects. Projects cover reinforcement learning on edge hardware, LLM fine-tuning, Spark data pipelines and multi-agent LLM tools. Also called a CV site or personal homepage.">
-<meta name="description" content="Mahdia Toubal, MSc student in AI and data (Université Lyon 1). Reinforcement learning, LLMs and the systems that run them. Looking for an AI/ML internship from 15 March 2027.">
+<meta name="claude:search" content="A personal portfolio for an AI and machine learning student, built from flat emerald, pink and white blocks. The hero holds a small interactive edge-cluster demo where services move between boards when you spike demand or unplug a board. Below are filterable project cards that open into case studies, a path of experience and education with logos, and a tools grid. Also called a CV site or personal homepage.">
+<meta name="description" content="Mahdia Toubal, MSc student in AI and data at Université Lyon 1. Reinforcement learning, LLMs and the systems that run them. Looking for an AI/ML internship from 15 March 2027.">
+<meta property="og:title" content="Mahdia Toubal, AI/ML portfolio">
+<meta property="og:description" content="Reinforcement learning, LLMs and the systems that run them. AI/ML internship from 15 March 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#eef0f3);--mute:light-dark(#4a4f57,#a9b0ba);
-  --rule:light-dark(#e4e6ea,#262b33);--panel:light-dark(#f5f6f8,#161a21);
-  --red:#e6261f;--blue:light-dark(#0a5cff,#5b8fff);--amber:#ffb400;--green:#00a05a;--line:light-dark(#111111,#eef0f3)}
+  --bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#e8f3ee);--mute:light-dark(#4a5259,#9fb8ac);
+  --em:light-dark(#00a86b,#00915d);--on-em:#04140d;--pink:light-dark(#ffd6e0,#3b1d27);--on-pink:light-dark(#0b0b0b,#ffe4eb);
+  --card:light-dark(#ffffff,#0a2419);--line:light-dark(#0b0b0b,#e8f3ee);--soft:light-dark(#f1f3f2,#0c2a1e);--bar:light-dark(#04140d,#e8f3ee);
+  --face:#e8457a;--obj:#2563eb;--heat:#f08c00;--cry:#7c3aed}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-a{color:var(--blue);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--obj);outline-offset:2px}
 img{max-width:100%;height:auto;display:block}
-h1,h2,h3{line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6vw,52px);font-weight:800}
-h2{font-size:clamp(28px,4vw,36px);font-weight:800;margin-bottom:24px}
-h3{font-size:21px;font-weight:800;line-height:1.2}
-p{margin:0 0 12px;max-width:68ch}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:10px max(5vw,16px)}
-nav b{margin-right:auto;font-weight:800}
-nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-weight:600}
-nav a:hover{color:var(--blue)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-.lead{font-size:19px;color:var(--mute);margin-top:16px}
-.avail{display:inline-block;margin:8px 0 20px;padding:8px 14px;border-radius:999px;background:var(--amber);color:#111;font-weight:800}
+h1,h2,h3{margin:0;line-height:1.05}
+h1{font-size:clamp(40px,6vw,60px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:21px;font-weight:800;line-height:1.15}
+p{margin:0 0 12px;max-width:66ch}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;min-height:60px}
+nav b{margin-right:auto;font-size:18px;font-weight:800}
+nav a{text-decoration:none;font-weight:600;padding:10px 0}
+nav a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border-bottom:2px solid var(--line)}
+.intro{padding:clamp(28px,5vw,72px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.me{display:flex;align-items:center;gap:16px}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--pink);color:var(--on-pink);display:grid;place-items:center;font-weight:800;font-size:26px;flex:none;border:2px solid var(--line);object-fit:cover}
+.lead{font-size:clamp(18px,1.8vw,21px);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{padding:6px 12px;border:2px solid var(--line);border-radius:999px;font-weight:600;font-size:15px}
+.facts .hot{background:var(--pink);color:var(--on-pink)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);color:var(--ink);font-weight:800;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:2px solid var(--line);border-radius:12px;font-weight:700;text-decoration:none;background:var(--bg);color:var(--ink)}
 .btn.main{background:var(--line);color:var(--bg)}
-.map svg{width:100%;max-width:420px;margin:0 auto;display:block}
-.map text{fill:var(--ink);font-family:Figtree,system-ui,sans-serif}
-.map .t{font-size:17px;font-weight:800}.map .s{font-size:14px;fill:var(--mute)}
-.map .st{fill:var(--bg);stroke:var(--line);stroke-width:4}
-.map .seg{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
-.work{position:relative;border-left:8px solid var(--line);margin-left:10px;padding-left:28px;display:grid;gap:44px}
-.work article{position:relative}
-.work article::before{content:"";position:absolute;left:-47px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--c,var(--line))}
-.meta{color:var(--mute);font-size:15px;margin:6px 0 12px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
-.tags li{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--panel)}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-weight:600}
-.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-.figs div{border-top:6px solid var(--red);padding-top:8px}
-.figs b{display:block;font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1}
-.figs span{font-size:14px;color:var(--mute)}
-figure{margin:0;background:#fff;border-radius:8px;padding:12px}
-figcaption{color:#4a4f57;font-size:14px;margin-top:8px}
-.hours{display:flex;align-items:flex-end;gap:3px;height:120px;margin:16px 0 4px;max-width:560px}
-.hours i{flex:1;background:var(--amber);border-radius:2px 2px 0 0}
-.hours i.pk{background:var(--red)}
-.axis{display:flex;justify-content:space-between;max-width:560px;font-size:13px;color:var(--mute)}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.list b{display:block}
-.list span{color:var(--mute);font-size:15px}
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
-.skills p{margin:0}
-footer{border-top:8px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-@media(max-width:820px){.hero,.feature,.cols,.skills{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.btn:hover{transform:translateY(-1px)}
+
+.lab{background:var(--em);color:var(--on-em);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:12px;border-left:2px solid var(--line)}
+.lab h2{font-size:24px}
+.lab small{font-size:14px}
+.policy{background:var(--on-em);color:#e8f3ee;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:15px}
+.policy span{opacity:.75;font-weight:500}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.board{background:var(--card);color:var(--ink);border:2px solid var(--on-em);border-radius:12px;padding:10px;min-height:112px;display:flex;flex-direction:column;gap:6px;transition:opacity .3s}
+.board header{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:800;font-size:15px}
+.board header span{font-weight:500;font-size:13px;color:var(--mute)}
+.mem{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mem i{display:block;height:100%;background:var(--bar);transition:width .4s}
+.board.down{opacity:.6;background:repeating-linear-gradient(135deg,var(--soft) 0 8px,var(--card) 8px 16px)}
+.board.cloud{grid-column:1/-1;border-style:dashed;min-height:72px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 7px;border-radius:8px;background:var(--soft);font-size:13px;font-weight:700;border-left:5px solid var(--c)}
+.chip em{font-style:normal;font-weight:500;color:var(--mute)}
+.log{background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;min-height:72px;border:2px solid var(--on-em)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.ctrl button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--on-em);background:var(--on-em);color:#e8f3ee;font-weight:700}
+.ctrl button.ghost{background:transparent;color:var(--on-em)}
+
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.filters button[aria-pressed=true]{background:var(--line);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-align:left;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--line)}
+.card .top{background:var(--t);color:#04140d;padding:14px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;font-weight:700;font-size:14px;border-bottom:2px solid var(--line)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .ttl{font-size:21px;font-weight:800;line-height:1.15}
+.card .stat{font-size:32px;font-weight:800;line-height:1}
+.card .stat small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:6px;line-height:1.3}
+.card .more{margin-top:auto;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.card[hidden]{display:none}
+
+dialog{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);border:2px solid var(--line);border-radius:18px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(4 20 13/.6)}
+.dtop{position:sticky;top:0;z-index:1;background:var(--t);color:#04140d;padding:18px 22px;display:flex;justify-content:space-between;align-items:start;gap:12px;border-bottom:2px solid var(--line)}
+.dtop button{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid #04140d;background:transparent;color:#04140d;font-weight:800;font-size:22px;line-height:1}
+.dbody{padding:22px;display:grid;gap:16px}
+.meta{font-weight:500;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stats div{border-top:4px solid var(--line);padding-top:8px}
+.stats b{display:block;font-size:32px;font-weight:800;line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--soft);font-weight:600}
+.dlinks{display:flex;flex-wrap:wrap;gap:10px}
+figure{margin:0;background:#fff;border-radius:12px;padding:12px;border:2px solid var(--line)}
+figcaption{color:#4a5259;font-size:14px;margin-top:8px}
+.hours{display:flex;align-items:flex-end;gap:3px;height:130px}
+.hours i{flex:1;background:var(--heat);border-radius:3px 3px 0 0}
+.hours i.pk{background:var(--face)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+
+.path{background:var(--pink);color:var(--on-pink);border-block:2px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:28px}
+.cols h3{margin-bottom:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px}
+.steps img{width:104px;border-radius:8px}
+.steps b{display:block;line-height:1.25}
+.steps span{color:var(--mute);font-size:15px}
+.steps .next{background:var(--em);color:#04140d}
+.steps .next span{color:inherit}
+.steps .next .dot{width:104px;height:52px;border-radius:8px;border:2px dashed #04140d;display:grid;place-items:center;font-weight:800}
+
+.skills img{width:100%;max-width:768px;margin:24px 0 8px}
+.also{color:var(--mute)}
+footer{background:var(--line);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-block:36px}
+footer h2{margin-right:auto;font-size:32px}
+footer a{font-weight:700;font-size:18px}
+
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.lab{border-left:0;border-top:2px solid var(--line)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:80px minmax(0,1fr)}.steps img,.steps .next .dot{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <b>Mahdia Toubal</b>
-  <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
-  <a href="https://www.linkedin.com/in/mahdia-toubal/">LinkedIn</a><a href="https://github.com/miaa-T">GitHub</a>
+  <a href="#work">Projects</a><a href="#path">Path</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
 </div></nav>
 
-<header class="band"><div class="wrap hero">
-  <div>
-    <h1>Mahdia Toubal</h1>
-    <p class="lead">MSc student in Data and Intelligence for Smart Systems at Université Lyon 1, with an engineering degree in computer science from ESI Algiers. I work on reinforcement learning, LLMs, and the systems needed to run them on real hardware.</p>
-    <span class="avail">Looking for an AI/ML internship from 15 March 2027</span>
+<header class="hero">
+  <div class="intro">
+    <div class="me"><div class="avatar" aria-hidden="true">MT</div><h1>Mahdia Toubal</h1></div>
+    <p class="lead">I build reinforcement-learning and LLM systems, then test them on real hardware. Final-year MSc student in Data and Intelligence for Smart Systems at Université Lyon 1, engineer from ESI Algiers.</p>
+    <div class="facts">
+      <span class="hot">AI/ML internship from 15 March 2027</span>
+      <span>Lyon, France</span>
+      <span>French · English · Arabic</span>
+    </div>
     <div class="btns">
-      <a class="btn main" href="#work">Selected work</a>
+      <a class="btn main" href="#work">See projects</a>
       <a class="btn" href="https://www.linkedin.com/in/mahdia-toubal/">LinkedIn</a>
       <a class="btn" href="https://github.com/miaa-T">GitHub</a>
     </div>
   </div>
-  <div class="map" aria-label="Route map of studies and experience, 2020 to 2027">
-    <svg viewBox="0 0 360 580" role="img">
-      <title>Route from ESI Algiers in 2020 to an internship in March 2027</title>
-      <path class="seg" stroke="var(--amber)" d="M30 40 V130 L80 180 V200"/>
-      <path class="seg" stroke="var(--green)" d="M80 200 V264"/>
-      <path class="seg" stroke="var(--blue)" d="M80 264 V328"/>
-      <path class="seg" stroke="var(--red)" d="M80 328 V350 L30 400 V410"/>
-      <path class="seg" stroke="var(--blue)" d="M30 410 V474"/>
-      <path class="seg" stroke="var(--line)" stroke-dasharray="2 18" d="M30 474 V540"/>
-      <g id="stations"></g>
-    </svg>
-  </div>
-</div></header>
+
+  <section class="lab" aria-labelledby="lab-title">
+    <div>
+      <h2 id="lab-title">Try a small version of my thesis problem</h2>
+      <small>Four AI services share an edge cluster. Spike the demand or unplug a board and watch the controller react.</small>
+    </div>
+    <div class="policy">Jetson AGX Orin · controller <span id="tick">decision 1</span></div>
+    <div class="boards" id="boards"></div>
+    <div class="log" id="log" aria-live="polite">Every service is running.</div>
+    <div class="ctrl">
+      <button id="spike">Spike demand</button>
+      <button id="unplug">Unplug a board</button>
+      <button id="play" class="ghost" aria-pressed="true">Pause</button>
+      <button id="reset" class="ghost">Reset</button>
+    </div>
+    <small>For illustration this uses a greedy rule with an action mask. The thesis trains a MaskablePPO policy over 97 actions on real boards.</small>
+  </section>
+</header>
 
 <section class="band" id="work"><div class="wrap">
-  <h2>Selected work</h2>
-  <div class="work">
+  <div class="head">
+    <h2>Selected projects</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
 
-    <article style="--c:var(--red)">
-      <div class="feature">
-        <div>
-          <h3>Reinforcement-learning orchestration of AI services on edge hardware</h3>
-          <p class="meta">Engineering thesis · Ruhr University Bochum, Germany · 2025–2026</p>
-          <p>An edge cluster runs four inference services, each with light, medium and heavy model variants. I built a masked PPO policy that decides where each service runs, which variant it uses and when a migration is worth the interruption. Hard constraints (memory, GPU, keeping personal data off the cloud, cooldowns) sit in an action mask, not in the reward.</p>
-          <p>The simulator and the live Kubernetes cluster share one decision interface, so the same policy runs on both. I calibrated the simulator on the boards, then tested every policy on the physical cluster.</p>
-          <div class="figs">
-            <div><b>+6%</b><span>reward over the best heuristic in simulation (20 scenarios, 8 seeds)</span></div>
-            <div><b>48</b><span>runs of about 100 minutes on 5 NVIDIA Jetson boards</span></div>
-            <div><b>97</b><span>actions per decision, about two thirds masked as illegal</span></div>
-          </div>
-          <ul class="tags"><li>MaskablePPO</li><li>Stable-Baselines3</li><li>Gymnasium</li><li>Kubernetes (K3s)</li><li>Prometheus</li><li>NVIDIA Jetson</li></ul>
-          <div class="links"><a href="https://github.com/miaa-T/rl-edge-orchestration">Write-up and results</a><a href="https://github.com/miaa-T/rl-edge-orchestration/blob/main/docs/dissertation.pdf">Dissertation (PDF)</a></div>
-        </div>
-        <figure>
-          <img src="figures/sim-vs-hardware.png" width="1300" height="857" alt="Scatter plot of predicted versus measured reward per policy and workload; most points fall below the diagonal">
-          <figcaption>Measured reward fell below the simulator's prediction in 38 of 48 runs. Cold image pulls were the main cause: the GPU image took about 16 minutes to pull.</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <article style="--c:var(--blue)">
-      <h3>Where does forgetting live? Catastrophic forgetting in LLM fine-tuning</h3>
-      <p class="meta">Team project of three · Université Lyon 1 · November 2026, in progress</p>
-      <p>We fine-tune Qwen2.5-1.5B-Instruct on medical questions with LoRA, measure how much general ability it loses, and compare fixes: replay, model merging and retrieval (RAG). We also look at which layers change the most, attention or MLP, lower or upper.</p>
-      <ul class="tags"><li>PyTorch</li><li>Hugging Face Transformers</li><li>PEFT / LoRA</li><li>lm-evaluation-harness</li><li>FAISS</li></ul>
-      <div class="links"><a href="https://github.com/miaa-T/MLTA">Code</a></div>
-    </article>
-
-    <article style="--c:var(--amber)">
-      <h3>NYC taxi demand with Spark, batch and streaming</h3>
-      <p class="meta">Université Lyon 1 · November–December 2026</p>
-      <p>A PySpark and Spark SQL pipeline over 119,136,044 yellow-taxi trips from 2022 to 2024: cleaning, validation, joins with the zone table, and demand by zone, hour and weekday. The second part replays pickups through Kafka into Spark Structured Streaming, with 15-minute windows, watermarks and deduplication, to flag zones running above their historical average.</p>
-      <p><b>Pickups by hour of day, 2022–2024.</b> The peak is 18:00, with 8.46 million pickups.</p>
-      <div class="hours" id="hours" role="img" aria-label="Pickups by hour of day: lowest at 4:00, rising through the day to a peak at 18:00"></div>
-      <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
-      <ul class="tags"><li>PySpark</li><li>Spark SQL</li><li>Structured Streaming</li><li>Kafka</li><li>Docker</li></ul>
-      <div class="links"><a href="https://github.com/miaa-T/nyc-taxi-volume">Code and report</a></div>
-    </article>
-
-    <article style="--c:var(--red)">
-      <h3>Climate question answering with an RL agent and an LLM</h3>
-      <p class="meta">Course project, Machine Learning Applications · ESI Algiers · January 2026</p>
-      <p>An LLM turns a question about the Algiers climate into a structured task. A PPO agent picks which tools to run (Prophet forecasts of temperature and evapotranspiration, statistics, charts, a report), and the LLM writes the answer. Served through FastAPI and Streamlit.</p>
-      <ul class="tags"><li>Stable-Baselines3</li><li>Prophet</li><li>Claude API</li><li>LangGraph</li><li>FastAPI</li></ul>
-    </article>
-
-    <article style="--c:var(--blue)">
-      <h3>Multi-agent LLM workspace</h3>
-      <p class="meta">Freelance · TuraLabs with Qamia · June–September 2025</p>
-      <p>A platform where specialised LLM agents (architect, developers, tester, summariser) debate a research question, then propose code into a shared editor, with retrieval, in-browser Git versioning and generated unit tests.</p>
-      <ul class="tags"><li>Claude API</li><li>RAG</li><li>TypeScript</li><li>React</li><li>Node.js</li></ul>
-      <div class="links"><a href="https://github.com/miaa-T/LLMsChat">Research council</a><a href="https://github.com/miaa-T/EXPLLMS">Code workspace</a></div>
-    </article>
-
-    <article style="--c:var(--green)">
-      <h3>IRCHAD: indoor navigation for visually impaired people</h3>
-      <p class="meta">Team project · ESI Algiers · February–June 2025</p>
-      <p>Floor plans extracted with OpenCV, obstacle detection with YOLOv8, IoT sensors over MQTT, and voice and haptic guidance in an Android app.</p>
-      <ul class="tags"><li>OpenCV</li><li>YOLOv8</li><li>Kotlin</li><li>ESP32</li><li>MQTT</li></ul>
-    </article>
-
+<section class="band path" id="path"><div class="wrap">
+  <h2>Path</h2>
+  <div class="cols">
+    <div>
+      <h3>Experience</h3>
+      <ul class="steps">
+        <li class="next"><div class="dot">2027</div><div><b>Next: an AI/ML internship</b><span>End-of-studies internship from 15 March 2027</span></div></li>
+        <li><img src="logos/rub.png" alt="Ruhr University Bochum logo" width="320" height="160"><div><b>AI research intern, RL-based service orchestration</b><span>Ruhr University Bochum, Germany (Erasmus+) · 2025–2026</span></div></li>
+        <li><img src="logos/turalabs.png" alt="TuraLabs with Qamia" width="320" height="160"><div><b>AI developer (freelance), multi-agent LLM platform</b><span>TuraLabs with Qamia, remote · June–September 2025</span></div></li>
+        <li><img src="logos/nyuad.png" alt="NYU Abu Dhabi logo" width="320" height="160"><div><b>Deep learning research intern</b><span>NYU Abu Dhabi, remote · July–October 2024 · performance models for the Tiramisu compiler</span></div></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Education</h3>
+      <ul class="steps">
+        <li><img src="logos/lyon1.png" alt="Université Claude Bernard Lyon 1 logo" width="320" height="160"><div><b>MSc Computer Science, Data and Intelligence for Smart Systems</b><span>Université Claude Bernard Lyon 1 · 2026–2027</span></div></li>
+        <li><img src="logos/esi.png" alt="ESI Algiers logo" width="320" height="160"><div><b>Engineering degree in computer science</b><span>ESI Algiers · 2020–2026</span></div></li>
+        <li><img src="logos/ballstate.png" alt="Ball State University" width="320" height="160"><div><b>Global UGRAD exchange, AI and databases</b><span>Ball State University, USA · spring 2024 · GPA 3.83/4</span></div></li>
+      </ul>
+    </div>
   </div>
 </div></section>
 
-<section class="band" id="experience" style="background:var(--panel)"><div class="wrap cols">
-  <div>
-    <h2>Experience</h2>
-    <ul class="list">
-      <li><b>AI research intern, RL-based service orchestration</b><span>Ruhr University Bochum, Germany (Erasmus+) · 2025–2026</span></li>
-      <li><b>AI developer (freelance), multi-agent LLM platform</b><span>TuraLabs with Qamia, remote · June–September 2025</span></li>
-      <li><b>Deep learning research intern</b><span>New York University Abu Dhabi, remote · July–October 2024 · performance models for the Tiramisu compiler's cost model</span></li>
-    </ul>
-  </div>
-  <div>
-    <h2>Education</h2>
-    <ul class="list">
-      <li><b>MSc Computer Science, Data and Intelligence for Smart Systems</b><span>Université Claude Bernard Lyon 1 · 2026–2027</span></li>
-      <li><b>Engineering degree in computer science</b><span>ESI Algiers · 2020–2026</span></li>
-      <li><b>Global UGRAD exchange, AI and databases (GPA 3.83/4)</b><span>Ball State University, USA · spring 2024</span></li>
-    </ul>
-  </div>
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>Tools I use</h2>
+  <img src="tools.svg" width="768" height="384" alt="Python, PyTorch, TensorFlow, scikit-learn, Hugging Face, OpenCV, LangChain, Claude API, pandas, NumPy, Spark, Kafka, PostgreSQL, MongoDB, Jupyter, R, Docker, Kubernetes, Prometheus, NVIDIA Jetson, AWS, FastAPI, Linux, Git">
+  <p class="also">Also: Stable-Baselines3, PEFT/LoRA, LangGraph, FAISS, Spark Structured Streaming, TypeScript and React.</p>
 </div></section>
 
-<section class="band" id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <div class="skills">
-    <p><b>Machine learning:</b> PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, PEFT/LoRA, Stable-Baselines3, OpenCV, YOLOv8, Prophet</p>
-    <p><b>LLMs and agents:</b> RAG, FAISS, LangChain, LangGraph, multi-agent systems, Claude API</p>
-    <p><b>Data:</b> Python, SQL, R, Pandas, NumPy, Apache Spark (PySpark), Kafka</p>
-    <p><b>Infrastructure:</b> Docker, Kubernetes, Linux, AWS, FastAPI, Prometheus, PostgreSQL, MongoDB, Git</p>
-    <p><b>Languages:</b> Arabic (native), French and English (advanced)</p>
-  </div>
-</div></section>
-
-<footer class="band"><div class="wrap">
-  <b>Mahdia Toubal</b>
+<footer id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
   <a href="https://www.linkedin.com/in/mahdia-toubal/">LinkedIn</a>
   <a href="https://github.com/miaa-T">GitHub</a>
-  <span style="color:var(--mute)">Villeurbanne, France</span>
+  <span>Villeurbanne, France</span>
 </div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="dtop" id="dtop"><div><h3 id="dlg-title"></h3><p class="meta" id="dlg-meta"></p></div><button id="dlg-x" aria-label="Close">×</button></div><div class="dbody" id="dlg-body"></div></dialog>
 
 <script>
 {
-  const st = [
-    [30, 40, "ESI Algiers", "Engineering degree · 2020"],
-    [30, 104, "Ball State University", "Exchange, USA · 2024"],
-    [80, 200, "NYU Abu Dhabi", "Deep learning internship · 2024"],
-    [80, 264, "IRCHAD", "YOLOv8 navigation aid · 2025"],
-    [80, 328, "TuraLabs", "Multi-agent LLM platform · 2025"],
-    [30, 410, "Ruhr University Bochum", "RL thesis on edge hardware · 2026"],
-    [30, 474, "Université Lyon 1", "MSc · 2026–2027"],
-    [30, 540, "Internship", "From 15 March 2027"]
+  /* ---------- projects ---------- */
+  const T = {rl: ["Reinforcement learning", "#00c47d"], llm: ["LLMs and agents", "#ffc2d1"], data: ["Data engineering", "#ffcf5c"], cv: ["Computer vision", "#a9cbff"]};
+  const P = [
+    {id: "edge-rl", t: "rl", tags: ["rl"], title: "RL orchestration of AI services on edge hardware", when: "Thesis · 2025–2026",
+     stat: ["+6%", "reward over the best heuristic in simulation"],
+     meta: "Engineering thesis · Ruhr University Bochum, Germany · 2025–2026",
+     body: `<p>An edge cluster runs four inference services, each with a light, medium and heavy model variant. I built a masked PPO policy that decides where each service runs, which variant it uses, and when a migration is worth the interruption. Hard constraints (memory, GPU, keeping personal data off the cloud, cooldowns) live in an action mask instead of the reward.</p>
+            <p>The simulator and the live Kubernetes cluster share one decision interface, so the same policy runs on both. I calibrated the simulator on the boards, then ran every policy on the physical cluster.</p>
+            <div class="stats"><div><b>+6%</b><span>reward over threshold-with-hysteresis, 20 scenarios × 8 seeds</span></div><div><b>48</b><span>runs of about 100 minutes on 5 NVIDIA Jetson boards</span></div><div><b>38/48</b><span>runs where hardware fell short of the simulator's prediction</span></div></div>
+            <figure><img src="figures/sim-vs-hardware.png" width="1300" height="857" loading="lazy" alt="Predicted versus measured reward per policy and workload; most points fall below the diagonal"><figcaption>The simulator was optimistic. Cold image pulls were the main cause: the GPU image took about 16 minutes to pull.</figcaption></figure>
+            <figure><img src="figures/architecture.png" width="1536" height="1024" loading="lazy" alt="Architecture: cloud management plane, near-edge control host running the policy, extreme-edge worker boards"><figcaption>Where the policy sits: on the near-edge control host, deciding for one site.</figcaption></figure>`,
+     stack: ["MaskablePPO", "Stable-Baselines3", "Gymnasium", "Kubernetes (K3s)", "Prometheus", "NVIDIA Jetson"],
+     links: [["Write-up and results", "https://github.com/miaa-T/rl-edge-orchestration"], ["Dissertation (PDF)", "https://github.com/miaa-T/rl-edge-orchestration/blob/main/docs/dissertation.pdf"]]},
+    {id: "forgetting", t: "llm", tags: ["llm"], title: "Where does forgetting live in LLM fine-tuning?", when: "Team project · 2026",
+     stat: ["Qwen2.5-1.5B", "fine-tuned with LoRA on medical questions"],
+     meta: "Team project of three · Université Lyon 1 · November 2026, in progress",
+     body: `<p>We fine-tune Qwen2.5-1.5B-Instruct on medical questions with LoRA and measure how much general ability it loses on standard benchmarks. Then we compare ways to reduce the loss: replay of general data, model merging, and retrieval (RAG) instead of training.</p>
+            <p>We also look at where the change happens: attention versus MLP layers, lower versus upper layers.</p>`,
+     stack: ["PyTorch", "Hugging Face Transformers", "PEFT / LoRA", "lm-evaluation-harness", "FAISS"],
+     links: [["Code", "https://github.com/miaa-T/MLTA"]]},
+    {id: "nyc-taxi", t: "data", tags: ["data"], title: "NYC taxi demand with Spark, batch and streaming", when: "Université Lyon 1 · 2026",
+     stat: ["119M", "taxi trips processed with PySpark"],
+     meta: "Université Lyon 1 · November–December 2026",
+     body: `<p>A PySpark and Spark SQL pipeline over 119,136,044 yellow-taxi trips from 2022 to 2024: cleaning, validation, joins with the zone table, and demand by zone, hour and weekday.</p>
+            <p>The second part replays pickups through Kafka into Spark Structured Streaming, with 15-minute windows, watermarks and deduplication, to flag zones running above their historical average.</p>
+            <div><b>Pickups by hour of day, 2022–2024.</b> The peak is 18:00, with 8.46 million pickups.</div>
+            <div class="hours" id="hours" role="img" aria-label="Pickups by hour: lowest at 4:00, peak at 18:00"></div>
+            <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>`,
+     stack: ["PySpark", "Spark SQL", "Structured Streaming", "Kafka", "Docker"],
+     links: [["Code and report", "https://github.com/miaa-T/nyc-taxi-volume"]]},
+    {id: "climate", t: "rl", tags: ["rl", "llm"], title: "Climate questions answered by an RL agent and an LLM", when: "ESI Algiers · 2026",
+     stat: ["PPO + LLM", "an agent that picks which tools to run"],
+     meta: "Course project, Machine Learning Applications · ESI Algiers · January 2026",
+     body: `<p>An LLM turns a question about the Algiers climate into a structured task. A PPO agent picks which tools to run: Prophet forecasts of temperature and evapotranspiration, statistics, charts, a report. The LLM then writes the answer.</p>
+            <p>Served through a FastAPI backend and a Streamlit interface.</p>`,
+     stack: ["Stable-Baselines3", "Prophet", "Claude API", "LangGraph", "FastAPI", "Streamlit"], links: []},
+    {id: "agents", t: "llm", tags: ["llm"], title: "Multi-agent LLM workspace", when: "Freelance · 2025",
+     stat: ["5 agents", "debate, then write and test code together"],
+     meta: "Freelance · TuraLabs with Qamia · June–September 2025",
+     body: `<p>A platform where specialised LLM agents (architect, front-end and back-end developers, tester, summariser) debate a research question, then propose code into a shared editor.</p>
+            <p>It includes retrieval, Git versioning inside the browser, and generated unit tests.</p>`,
+     stack: ["Claude API", "RAG", "TypeScript", "React", "Node.js"],
+     links: [["Research council", "https://github.com/miaa-T/LLMsChat"], ["Code workspace", "https://github.com/miaa-T/EXPLLMS"]]},
+    {id: "irchad", t: "cv", tags: ["cv"], title: "IRCHAD: indoor navigation for visually impaired people", when: "Team project · 2025",
+     stat: ["YOLOv8", "obstacle detection with voice and haptic guidance"],
+     meta: "Team project · ESI Algiers · February–June 2025",
+     body: `<p>Floor plans extracted with OpenCV, obstacle detection with YOLOv8, IoT sensors talking over MQTT, and voice and haptic guidance in an Android app.</p>`,
+     stack: ["OpenCV", "YOLOv8", "Kotlin", "ESP32", "MQTT", "Next.js"], links: []}
   ];
-  const ns = "http://www.w3.org/2000/svg";
-  const g = document.getElementById("stations");
-  st.forEach(([x, y, t, s], i) => {
-    const last = i === st.length - 1;
-    const c = document.createElementNS(ns, "circle");
-    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", last ? 12 : 9);
-    c.setAttribute("class", "st");
-    if (last) c.style.stroke = "var(--amber)", c.style.strokeWidth = 6;
-    const a = document.createElementNS(ns, "text");
-    a.setAttribute("x", 112); a.setAttribute("y", y - 2); a.setAttribute("class", "t"); a.textContent = t;
-    const b = document.createElementNS(ns, "text");
-    b.setAttribute("x", 112); b.setAttribute("y", y + 16); b.setAttribute("class", "s"); b.textContent = s;
-    g.append(c, a, b);
+  const hours = [3383411,2229851,1471525,971169,681496,742916,1734058,3317898,4525660,5049150,5491907,5965952,6481818,6683486,7159191,7360770,7394192,8062739,8457664,7548235,6700421,6660509,6160624,4883739];
+
+  const grid = document.getElementById("grid"), filters = document.getElementById("filters");
+  grid.innerHTML = P.map(p => `<button class="card" data-id="${p.id}" data-tags="${p.tags.join(" ")}" style="--t:${T[p.t][1]}">
+      <span class="top"><span>${T[p.t][0]}</span><span>${p.when}</span></span>
+      <span class="body"><span class="ttl">${p.title}</span><span class="stat">${p.stat[0]}<small>${p.stat[1]}</small></span><span class="more">Read the case study</span></span>
+    </button>`).join("");
+  const F = [["all", "All"], ...Object.entries(T).map(([k, v]) => [k, v[0]])];
+  filters.innerHTML = F.map(([k, l], i) => `<button data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join("");
+  filters.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    grid.querySelectorAll(".card").forEach(c => c.hidden = b.dataset.f !== "all" && !c.dataset.tags.split(" ").includes(b.dataset.f));
   });
 
-  const h = [3383411,2229851,1471525,971169,681496,742916,1734058,3317898,4525660,5049150,5491907,5965952,6481818,6683486,7159191,7360770,7394192,8062739,8457664,7548235,6700421,6660509,6160624,4883739];
-  const max = Math.max(...h);
-  document.getElementById("hours").innerHTML = h.map((v, i) =>
-    `<i class="${v === max ? "pk" : ""}" style="height:${(v / max * 100).toFixed(1)}%" title="${String(i).padStart(2, "0")}:00 · ${(v / 1e6).toFixed(2)} million"></i>`).join("");
+  const dlg = document.getElementById("dlg");
+  const open = id => {
+    const p = P.find(x => x.id === id); if (!p) return;
+    document.getElementById("dtop").style.setProperty("--t", T[p.t][1]);
+    document.getElementById("dlg-title").textContent = p.title;
+    document.getElementById("dlg-meta").textContent = p.meta;
+    document.getElementById("dlg-body").innerHTML = p.body +
+      `<ul class="tags">${p.stack.map(s => `<li>${s}</li>`).join("")}</ul>` +
+      (p.links.length ? `<div class="dlinks">${p.links.map(([l, u]) => `<a class="btn" href="${u}">${l}</a>`).join("")}</div>` : "");
+    const h = document.getElementById("hours");
+    if (h) { const m = Math.max(...hours); h.innerHTML = hours.map((v, i) => `<i class="${v === m ? "pk" : ""}" style="height:${(v / m * 100).toFixed(1)}%" title="${String(i).padStart(2, "0")}:00 · ${(v / 1e6).toFixed(2)} million"></i>`).join(""); }
+    if (!dlg.open) dlg.showModal();
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  };
+  grid.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) open(c.dataset.id); });
+  document.getElementById("dlg-x").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => { if (P.some(p => "#" + p.id === location.hash)) history.replaceState(null, "", location.pathname + location.search); });
+  const route = () => { const id = location.hash.slice(1); if (P.some(p => p.id === id)) open(id); };
+  window.addEventListener("hashchange", route); route();
+
+  /* ---------- edge-cluster toy ---------- */
+  const VAR = ["light", "medium", "heavy"], MEM = [1, 2, 3], CAP = 6;
+  const init = () => ({
+    t: 1, down: null,
+    B: [{id: "n1", name: "Nano 1"}, {id: "n2", name: "Nano 2"}, {id: "n3", name: "Nano 3"}, {id: "n4", name: "Nano 4"}, {id: "cloud", name: "Cloud", cloud: true}],
+    S: [{id: "face", name: "Face detection", c: "var(--face)", priv: true, load: 1, at: "n1", v: 2, cd: 0},
+        {id: "obj", name: "Object detection", c: "var(--obj)", priv: false, load: 2, at: "n2", v: 1, cd: 0},
+        {id: "heat", name: "Heat anomaly", c: "var(--heat)", priv: false, load: 1, at: "n3", v: 1, cd: 0},
+        {id: "cry", name: "Baby-cry detection", c: "var(--cry)", priv: true, load: 1, at: "n4", v: 0, cd: 0}]
+  });
+  let st = init();
+  const need = (s, v) => MEM[v] * s.load;
+  const used = (b, skip) => st.S.filter(s => s.at === b && s !== skip).reduce((a, s) => a + need(s, s.v), 0);
+  const capOf = b => b.cloud ? 99 : CAP;
+
+  function decide() {
+    let masked = 0, total = 0, cooling = 0;
+    const notes = [];
+    const order = [...st.S].sort((a, b) => b.load - a.load);
+    for (const s of order) {
+      const stranded = s.at === st.down || s.at === null;
+      if (s.cd > 0 && !stranded) { s.cd--; cooling++; total += st.B.length * 3; masked += st.B.length * 3; continue; }
+      let best = null;
+      for (const b of st.B) for (let v = 0; v < 3; v++) {
+        total++;
+        const legal = b.id !== st.down && !(b.cloud && s.priv) && used(b.id, s) + need(s, v) <= capOf(b);
+        if (!legal) { masked++; continue; }
+        const moved = b.id !== s.at, sw = !moved && v !== s.v;
+        const fill = b.cloud ? 0 : (used(b.id, s) + need(s, v)) / CAP;
+        const score = (v + 1) * s.load - (b.cloud ? 2.5 * s.load : 0) - (moved ? 1 : 0) - (sw ? .4 : 0) - .8 * fill;
+        if (!best || score > best.score) best = {b, v, moved, score};
+      }
+      if (!best) { if (stranded && s.at !== null) { s.at = null; notes.push(`${s.name} has no legal placement and waits`); } continue; }
+      if (best.b.id === s.at && best.v === s.v) continue;
+      const from = st.B.find(b => b.id === s.at);
+      notes.push(best.moved ? `${s.name} moves to ${best.b.name} (${VAR[best.v]} model)` + (from && s.at === st.down ? `, away from ${from.name}` : "")
+                            : `${s.name} switches to the ${VAR[best.v]} model`);
+      s.at = best.b.id; s.v = best.v; s.cd = 1;
+    }
+    st.t++;
+    return {masked, total, notes, cooling};
+  }
+
+  const boardsEl = document.getElementById("boards"), logEl = document.getElementById("log");
+  function render() {
+    const before = {};
+    boardsEl.querySelectorAll(".chip").forEach(c => before[c.dataset.id] = c.getBoundingClientRect());
+    boardsEl.innerHTML = st.B.map(b => {
+      const u = used(b.id), down = b.id === st.down;
+      const chips = st.S.filter(s => s.at === b.id).map(s => `<span class="chip" data-id="${s.id}" style="--c:${s.c}">${s.name} <em>${VAR[s.v]}${s.priv ? " · private" : ""}</em></span>`).join("");
+      return `<div class="board${down ? " down" : ""}${b.cloud ? " cloud" : ""}">
+        <header>${b.name}<span>${down ? "unplugged" : b.cloud ? "simulated, no personal data" : `${u} of ${CAP} GB`}</span></header>
+        ${b.cloud ? "" : `<div class="mem"><i style="width:${Math.min(100, u / CAP * 100)}%"></i></div>`}
+        <div class="chips">${chips}</div></div>`;
+    }).join("") + (st.S.some(s => s.at === null) ? `<div class="board cloud down"><header>Waiting<span>no legal placement right now</span></header><div class="chips">${st.S.filter(s => s.at === null).map(s => `<span class="chip" data-id="${s.id}" style="--c:${s.c}">${s.name}</span>`).join("")}</div></div>` : "");
+    document.getElementById("tick").textContent = `decision ${st.t}`;
+    document.getElementById("unplug").textContent = st.down ? `Plug ${st.B.find(b => b.id === st.down).name} back in` : "Unplug a board";
+    boardsEl.querySelectorAll(".chip").forEach(c => {
+      const a = before[c.dataset.id]; if (!a) return;
+      const b = c.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+      if (!dx && !dy) return;
+      c.style.transition = "none"; c.style.transform = `translate(${dx}px,${dy}px)`;
+      requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transition = "transform .6s cubic-bezier(.2,.8,.2,1)"; c.style.transform = ""; }));
+    });
+  }
+  function act(event) {
+    const r = decide();
+    const what = r.notes.length ? r.notes.join(". ") + "." : r.cooling ? "Services that just changed are in cooldown, so nothing moves this step." : "No change is worth the interruption, so nothing moves.";
+    logEl.textContent = `${event} ${what} (${r.masked} of ${r.total} options masked as illegal.)`;
+    render();
+  }
+  function spike() {
+    const s = st.S[Math.floor(Math.random() * st.S.length)];
+    st.S.forEach(x => { if (x !== s && x.load > 1 && Math.random() < .5) x.load--; });
+    s.load = s.load >= 3 ? 1 : s.load + 1;
+    act(s.load === 1 ? `Demand for ${s.name.toLowerCase()} dropped.` : `Demand for ${s.name.toLowerCase()} rose to level ${s.load}.`);
+  }
+  function unplug() {
+    if (st.down) { const b = st.B.find(x => x.id === st.down); st.down = null; act(`${b.name} is back.`); return; }
+    const opts = st.B.filter(b => !b.cloud), b = opts[Math.floor(Math.random() * opts.length)];
+    st.down = b.id; act(`${b.name} was unplugged.`);
+  }
+  const playBtn = document.getElementById("play");
+  let timer = null;
+  const stop = () => { clearInterval(timer); timer = null; playBtn.textContent = "Play"; playBtn.setAttribute("aria-pressed", "false"); };
+  const start = () => { if (timer) return; timer = setInterval(() => (Math.random() < .7 ? spike : unplug)(), 3600); playBtn.textContent = "Pause"; playBtn.setAttribute("aria-pressed", "true"); };
+  document.getElementById("spike").addEventListener("click", () => { stop(); spike(); });
+  document.getElementById("unplug").addEventListener("click", () => { stop(); unplug(); });
+  document.getElementById("reset").addEventListener("click", () => { stop(); st = init(); logEl.textContent = "Every service is running."; render(); });
+  playBtn.addEventListener("click", () => timer ? stop() : start());
+  render();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) stop(); else start();
 }
 </script>
 </body>
