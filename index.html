@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahdia Toubal portfolio</title>
-<meta name="claude:search" content="A clean, professional portfolio for an AI and machine learning student, in navy and teal on white. It opens with a short introduction beside a portrait photo, then a logo row of universities and employers, a featured project section with switchable figures and a lab video, filterable project cards with expandable details, an experience and education timeline, and grouped skills. Also called a CV site or personal homepage.">
+<meta name="claude:search" content="A clean, professional portfolio for an AI and machine learning student, in navy and teal on white. It opens with a short introduction beside a portrait photo, then a logo row of universities and employers, a featured project section with switchable figures and a lab video, filterable project cards with expandable details, an experience and education timeline, and grouped skills. An EN / FR switch in the top bar shows the whole page in English or French. Also called a CV site or personal homepage.">
 <meta name="description" content="Mahdia Toubal, MSc student in AI and data at Université Lyon 1. Reinforcement learning, LLMs and edge AI. Open to AI/ML internships from early March 2027.">
 <meta property="og:title" content="Mahdia Toubal, AI/ML portfolio">
 <meta property="og:image" content="https://miaa-t.github.io/photo.jpg">
@@ -41,6 +41,9 @@ nav .brand{margin-right:auto;font-weight:700;color:var(--navy);text-decoration:n
 nav .links{display:flex;flex-wrap:wrap;gap:4px 22px}
 nav .links a{color:var(--gray);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0;border-bottom:2px solid transparent}
 nav .links a:hover,nav .links a.on{color:var(--navy);border-bottom-color:var(--teal)}
+.lsw{display:flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:9px}
+.lsw button{min-height:36px;min-width:38px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--gray);font-weight:600;font-size:13px;letter-spacing:.02em}
+.lsw button[aria-pressed=true]{background:var(--tint);color:var(--navy)}
 
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--btn);color:var(--btn);background:transparent;transition:background .15s,color .15s}
 .btn:hover{background:var(--tint)}
@@ -142,7 +145,7 @@ footer{background:var(--band);color:var(--band-mute);font-size:14px;border-top:1
 footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 @media(max-width:900px){.hero .wrap,.featured .grid2,.video,.cv{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;justify-self:start;max-width:150px}.portrait img{aspect-ratio:1;border-radius:50%;object-position:50% 12%}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .wrap{gap:6px 12px}nav .btn{padding:0 14px}}
 @media(max-width:420px){.skills{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -151,18 +154,19 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
 
 <nav><div class="wrap">
   <a class="brand" href="#top">Mahdia Toubal</a>
-  <div class="links"><a href="#featured">Master's thesis</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a></div>
+  <div class="links"><a href="#featured" data-i18n="nav.thesis">Master's thesis</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#experience" data-i18n="nav.exp">Experience</a><a href="#skills" data-i18n="nav.skills">Skills</a></div>
+  <div class="lsw" role="group" aria-label="Language / Langue"><button type="button" data-l="en" lang="en" aria-pressed="true" title="English">EN</button><button type="button" data-l="fr" lang="fr" aria-pressed="false" title="Français">FR</button></div>
   <a class="btn solid" href="#contact">Contact</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
     <h1>Mahdia Toubal</h1>
-    <p class="role">MSc student in AI and data · reinforcement learning, LLMs, edge AI</p>
-    <p>Final-year MSc student in Data and Intelligence for Smart Systems at Université Claude Bernard Lyon 1, with an engineering degree in computer science from ESI Algiers. I design learning systems and test them where they run: my master's thesis for ESI, carried out at Ruhr University Bochum, put a reinforcement-learning controller on a real cluster of NVIDIA Jetson boards.</p>
-    <div class="avail"><i></i>Open to AI/ML internships from early March 2027 · Lyon, France</div>
+    <p class="role" data-i18n="hero.role">MSc student in AI and data · reinforcement learning, LLMs, edge AI</p>
+    <p data-i18n="hero.intro">Final-year MSc student in Data and Intelligence for Smart Systems at Université Claude Bernard Lyon 1, with an engineering degree in computer science from ESI Algiers. I design learning systems and test them where they run: my master's thesis for ESI, carried out at Ruhr University Bochum, put a reinforcement-learning controller on a real cluster of NVIDIA Jetson boards.</p>
+    <div class="avail"><i></i><span data-i18n="hero.avail">Open to AI/ML internships from early March 2027 · Lyon, France</span></div>
     <div class="btns">
-      <a class="btn solid" href="#projects">View projects</a>
+      <a class="btn solid" href="#projects" data-i18n="hero.view">View projects</a>
       <a class="btn" href="https://www.linkedin.com/in/mahdia-toubal/">LinkedIn</a>
       <a class="btn" href="https://github.com/miaa-T">GitHub</a>
     </div>
@@ -171,45 +175,45 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
 </div></header>
 
 <div class="logos"><div class="wrap">
-  <span>Studied and worked at</span>
+  <span data-i18n="logos">Studied and worked at</span>
   <img src="logos/lyon1.png" alt="Université Claude Bernard Lyon 1" width="320" height="160">
   <img src="logos/rub.png" alt="Ruhr University Bochum" width="320" height="160">
   <img src="logos/nyuad.png" alt="NYU Abu Dhabi" width="320" height="160">
   <img src="logos/turalabs.png" alt="TuraLabs with Qamia" width="320" height="160">
-  <img src="logos/esi.png" alt="ESI Algiers" width="320" height="160">
+  <img src="logos/esi.png" alt="ESI Algiers" data-i18n-attr="alt:esi.org" width="320" height="160">
   <img src="logos/ballstate.png" alt="Ball State University" width="320" height="160">
 </div></div>
 
 <section class="featured" id="featured"><div class="wrap">
-  <span class="label">Featured project · master's thesis for the ESI Algiers engineering degree, carried out at Ruhr University Bochum, 2025–2026</span>
-  <h2>Reinforcement-learning orchestration of AI services on edge hardware</h2>
+  <span class="label" data-i18n="feat.label">Featured project · master's thesis for the ESI Algiers engineering degree, carried out at Ruhr University Bochum, 2025–2026</span>
+  <h2 data-i18n="feat.title">Reinforcement-learning orchestration of AI services on edge hardware</h2>
   <div class="grid2">
     <div>
-      <p>An edge cluster runs four AI services (face, object, heat-anomaly and baby-cry detection), each available as a light, medium or heavy model. Demand shifts and boards fail, so something has to keep deciding where each service runs.</p>
-      <p>I built a reinforcement-learning controller (MaskablePPO) that makes those calls: where each service runs, which model size it uses, and when moving it is worth the interruption. Hard limits such as memory, GPU and keeping personal data off the cloud are enforced by an action mask, so the policy never picks an invalid move.</p>
+      <p data-i18n="feat.p1">An edge cluster runs four AI services (face, object, heat-anomaly and baby-cry detection), each available as a light, medium or heavy model. Demand shifts and boards fail, so something has to keep deciding where each service runs.</p>
+      <p data-i18n="feat.p2">I built a reinforcement-learning controller (MaskablePPO) that makes those calls: where each service runs, which model size it uses, and when moving it is worth the interruption. Hard limits such as memory, GPU and keeping personal data off the cloud are enforced by an action mask, so the policy never picks an invalid move.</p>
       <ul class="points">
-        <li><b>Runs on real hardware</b><span>Deployed on a Kubernetes (K3s) cluster of five NVIDIA Jetson boards, not only in simulation.</span></li>
-        <li><b>One policy for simulation and the cluster</b><span>Both share the same decision interface, so nothing is rewritten for deployment.</span></li>
-        <li><b>Checked against reality</b><span>I compared simulated and measured results run by run and traced where the simulator was too optimistic.</span></li>
+        <li><b data-i18n="pt1.b">Runs on real hardware</b><span data-i18n="pt1.s">Deployed on a Kubernetes (K3s) cluster of five NVIDIA Jetson boards, not only in simulation.</span></li>
+        <li><b data-i18n="pt2.b">One policy for simulation and the cluster</b><span data-i18n="pt2.s">Both share the same decision interface, so nothing is rewritten for deployment.</span></li>
+        <li><b data-i18n="pt3.b">Checked against reality</b><span data-i18n="pt3.s">I compared simulated and measured results run by run and traced where the simulator was too optimistic.</span></li>
       </ul>
       <div class="btns">
-        <a class="btn solid" href="https://github.com/miaa-T/rl-edge-orchestration">Write-up and results</a>
-        <a class="btn" href="https://github.com/miaa-T/rl-edge-orchestration/blob/main/docs/dissertation.pdf">Dissertation (PDF)</a>
+        <a class="btn solid" href="https://github.com/miaa-T/rl-edge-orchestration" data-i18n="feat.write">Write-up and results</a>
+        <a class="btn" href="https://github.com/miaa-T/rl-edge-orchestration/blob/main/docs/dissertation.pdf" data-i18n="feat.pdf">Dissertation (PDF)</a>
       </div>
     </div>
     <div>
-      <div class="tabs" role="tablist" aria-label="Master's thesis figures" id="tabs"></div>
+      <div class="tabs" role="tablist" aria-label="Master's thesis figures" data-i18n-attr="aria-label:tabs.aria" id="tabs"></div>
       <figure class="fig"><img id="figimg" src="figures/architecture.png" width="1536" height="1024" alt=""><figcaption id="figcap"></figcaption></figure>
     </div>
   </div>
   <div class="video">
     <div>
-      <span class="label">Context from the lab</span>
-      <h3>Federated intelligence across the cloud, edge and extreme edge</h3>
-      <p>MOSAIC Lab at Ruhr University Bochum presents the idea behind the project: what it is for and who would use it, rather than how it works.</p>
-      <p><a href="https://www.youtube.com/watch?v=4ZqK7F8nYu4">Watch on YouTube</a></p>
+      <span class="label" data-i18n="vid.label">Context from the lab</span>
+      <h3 data-i18n="vid.title">Federated intelligence across the cloud, edge and extreme edge</h3>
+      <p data-i18n="vid.p">MOSAIC Lab at Ruhr University Bochum presents the idea behind the project: what it is for and who would use it, rather than how it works.</p>
+      <p><a href="https://www.youtube.com/watch?v=4ZqK7F8nYu4" data-i18n="vid.yt">Watch on YouTube</a></p>
     </div>
-    <button class="player" id="player" aria-label="Play the MOSAIC Lab video">
+    <button class="player" id="player" aria-label="Play the MOSAIC Lab video" data-i18n-attr="aria-label:vid.aria">
       <img src="https://i.ytimg.com/vi/4ZqK7F8nYu4/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
       <span class="play"><b></b></span>
     </button>
@@ -218,132 +222,276 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
 
 <section id="projects"><div class="wrap">
   <div class="head">
-    <div><h2>More projects</h2><p class="sub">Course, team and freelance work from the last two years.</p></div>
-    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div><h2 data-i18n="proj.title">More projects</h2><p class="sub" data-i18n="proj.sub">Course, team and freelance work from the last two years.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects" data-i18n-attr="aria-label:proj.aria"></div>
   </div>
   <div class="cards" id="cards"></div>
 </div></section>
 
 <section id="experience" style="border-top:1px solid var(--rule)"><div class="wrap">
-  <h2>Experience and education</h2>
+  <h2 data-i18n="exp.title">Experience and education</h2>
   <div class="cv" style="margin-top:32px">
     <div>
-      <h3 class="col">Experience</h3>
+      <h3 class="col" data-i18n="exp.col">Experience</h3>
       <ul class="tl">
-        <li class="next"><div class="dot">2027</div><div><h3>AI/ML end-of-studies internship</h3><div class="org">Open to offers</div><div class="when">From early March 2027</div></div></li>
-        <li><img src="logos/rub.png" alt="Ruhr University Bochum" width="320" height="160"><div><h3>AI research intern, reinforcement learning</h3><div class="org">Ruhr University Bochum, Germany · Erasmus+</div><div class="when">2025–2026 · master's thesis for the ESI engineering degree</div>
-          <ul><li>Built a MaskablePPO orchestrator for AI inference services on an edge Kubernetes cluster.</li><li>Calibrated a simulator on the hardware and ran 48 experiments on NVIDIA Jetson boards.</li></ul></div></li>
-        <li><img src="logos/turalabs.png" alt="TuraLabs with Qamia" width="320" height="160"><div><h3>AI developer, freelance</h3><div class="org">TuraLabs with Qamia · remote</div><div class="when">June–September 2025</div>
-          <ul><li>Built a multi-agent LLM platform with retrieval, a shared code editor and generated tests.</li></ul></div></li>
-        <li><img src="logos/nyuad.png" alt="NYU Abu Dhabi" width="320" height="160"><div><h3>Deep learning research intern</h3><div class="org">New York University Abu Dhabi · remote</div><div class="when">July–October 2024</div>
-          <ul><li>Experimented with performance-prediction models for the Tiramisu compiler's cost model.</li></ul></div></li>
+        <li class="next"><div class="dot">2027</div><div><h3 data-i18n="next.h">AI/ML end-of-studies internship</h3><div class="org" data-i18n="next.org">Open to offers</div><div class="when" data-i18n="next.when">From early March 2027</div></div></li>
+        <li><img src="logos/rub.png" alt="Ruhr University Bochum" width="320" height="160"><div><h3 data-i18n="rub.h">AI research intern, reinforcement learning</h3><div class="org" data-i18n="rub.org">Ruhr University Bochum, Germany · Erasmus+</div><div class="when" data-i18n="rub.when">2025–2026 · master's thesis for the ESI engineering degree</div>
+          <ul><li data-i18n="rub.l1">Built a MaskablePPO orchestrator for AI inference services on an edge Kubernetes cluster.</li><li data-i18n="rub.l2">Calibrated a simulator on the hardware and ran 48 experiments on NVIDIA Jetson boards.</li></ul></div></li>
+        <li><img src="logos/turalabs.png" alt="TuraLabs with Qamia" width="320" height="160"><div><h3 data-i18n="tura.h">AI developer, freelance</h3><div class="org" data-i18n="tura.org">TuraLabs with Qamia · remote</div><div class="when" data-i18n="tura.when">June–September 2025</div>
+          <ul><li data-i18n="tura.l1">Built a multi-agent LLM platform with retrieval, a shared code editor and generated tests.</li></ul></div></li>
+        <li><img src="logos/nyuad.png" alt="NYU Abu Dhabi" width="320" height="160"><div><h3 data-i18n="nyu.h">Deep learning research intern</h3><div class="org" data-i18n="nyu.org">New York University Abu Dhabi · remote</div><div class="when" data-i18n="nyu.when">July–October 2024</div>
+          <ul><li data-i18n="nyu.l1">Experimented with performance-prediction models for the Tiramisu compiler's cost model.</li></ul></div></li>
       </ul>
     </div>
     <div>
-      <h3 class="col">Education</h3>
+      <h3 class="col" data-i18n="edu.col">Education</h3>
       <ul class="tl">
-        <li><img src="logos/lyon1.png" alt="Université Claude Bernard Lyon 1" width="320" height="160"><div><h3>MSc Computer Science, Data and Intelligence for Smart Systems</h3><div class="org">Université Claude Bernard Lyon 1</div><div class="when">2026–2027</div></div></li>
-        <li><img src="logos/esi.png" alt="ESI Algiers" width="320" height="160"><div><h3>Engineering degree in computer science</h3><div class="org">ESI Algiers</div><div class="when">2020–2026</div></div></li>
-        <li><img src="logos/ballstate.png" alt="Ball State University" width="320" height="160"><div><h3>Global UGRAD exchange, AI and databases</h3><div class="org">Ball State University, USA</div><div class="when">Spring 2024 · GPA 3.83/4</div></div></li>
+        <li><img src="logos/lyon1.png" alt="Université Claude Bernard Lyon 1" width="320" height="160"><div><h3 data-i18n="lyon.h">MSc Computer Science, Data and Intelligence for Smart Systems</h3><div class="org">Université Claude Bernard Lyon 1</div><div class="when">2026–2027</div></div></li>
+        <li><img src="logos/esi.png" alt="ESI Algiers" data-i18n-attr="alt:esi.org" width="320" height="160"><div><h3 data-i18n="esi.h">Engineering degree in computer science</h3><div class="org" data-i18n="esi.org">ESI Algiers</div><div class="when">2020–2026</div></div></li>
+        <li><img src="logos/ballstate.png" alt="Ball State University" width="320" height="160"><div><h3 data-i18n="bsu.h">Global UGRAD exchange, AI and databases</h3><div class="org" data-i18n="bsu.org">Ball State University, USA</div><div class="when" data-i18n="bsu.when">Spring 2024 · GPA 3.83/4</div></div></li>
       </ul>
     </div>
   </div>
 </div></section>
 
 <section id="skills" style="border-top:1px solid var(--rule)"><div class="wrap">
-  <h2>Skills</h2>
+  <h2 data-i18n="skills.title">Skills</h2>
   <div class="skills" id="skillgrid"></div>
-  <p class="lang"><b style="color:var(--navy)">Languages:</b> Arabic (native), French (advanced), English (advanced).</p>
+  <p class="lang" data-i18n="skills.lang"><b style="color:var(--navy)">Languages:</b> Arabic (native), French (advanced), English (advanced).</p>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <div><h2>Contact</h2><p>LinkedIn is the quickest way to reach me.</p></div>
+  <div><h2>Contact</h2><p data-i18n="contact.p">LinkedIn is the quickest way to reach me.</p></div>
   <div class="btns">
-    <a class="btn solid" href="https://www.linkedin.com/in/mahdia-toubal/">Message me on LinkedIn</a>
+    <a class="btn solid" href="https://www.linkedin.com/in/mahdia-toubal/" data-i18n="contact.btn">Message me on LinkedIn</a>
     <a class="btn" href="https://github.com/miaa-T">GitHub</a>
   </div>
 </div></section>
-<footer><div class="wrap"><span>Mahdia Toubal · Villeurbanne, France</span><span>Last updated December 2026</span></div></footer>
+<footer><div class="wrap"><span>Mahdia Toubal · Villeurbanne, France</span><span data-i18n="foot.upd">Last updated December 2026</span></div></footer>
 
 <script>
 {
+  /* French text for the static page; the English stays in the HTML */
+  const FR = {
+    "nav.thesis": "Mémoire de master",
+    "nav.projects": "Projets",
+    "nav.exp": "Parcours",
+    "nav.skills": "Compétences",
+    "hero.role": "Étudiante en master IA et données · apprentissage par renforcement, LLM, IA embarquée",
+    "hero.intro": "Étudiante en Master 2 Data and Intelligence for Smart Systems à l’Université Claude Bernard Lyon 1, et ingénieure en informatique de l’ESI Alger. Je conçois des systèmes d’apprentissage et je les teste là où ils tournent : pendant mon mémoire de master pour l’ESI, réalisé à la Ruhr-Universität Bochum, j’ai déployé un contrôleur à base d’apprentissage par renforcement sur un vrai cluster de cartes NVIDIA Jetson.",
+    "hero.avail": "Disponible pour un stage de fin d’études en IA / ML dès début mars 2027 · Lyon, France",
+    "hero.view": "Voir les projets",
+    "logos": "Écoles et employeurs",
+    "feat.label": "Projet phare · mémoire de master du diplôme d’ingénieur de l’ESI Alger, réalisé à la Ruhr-Universität Bochum, 2025–2026",
+    "feat.title": "Apprentissage par renforcement pour orchestrer des services d’IA sur du matériel edge",
+    "feat.p1": "Un cluster edge fait tourner quatre services d’IA (détection de visages, d’objets, d’anomalies thermiques et de pleurs de bébé), chacun disponible en version légère, moyenne ou lourde. La demande varie et des cartes tombent en panne : il faut sans cesse décider où chaque service s’exécute.",
+    "feat.p2": "J’ai conçu un contrôleur d’apprentissage par renforcement (MaskablePPO) qui prend ces décisions : où placer chaque service, quelle taille de modèle utiliser, et quand une migration vaut l’interruption. Les contraintes strictes, comme la mémoire, le GPU ou les données personnelles qui ne doivent pas partir dans le cloud, sont imposées par un masque d’actions : la politique ne choisit jamais une action invalide.",
+    "pt1.b": "Tourne sur du vrai matériel",
+    "pt1.s": "Déployé sur un cluster Kubernetes (K3s) de cinq cartes NVIDIA Jetson, pas seulement en simulation.",
+    "pt2.b": "Une seule politique pour la simulation et le cluster",
+    "pt2.s": "Les deux partagent la même interface de décision : rien n’est réécrit pour le déploiement.",
+    "pt3.b": "Confronté à la réalité",
+    "pt3.s": "J’ai comparé résultats simulés et mesurés, exécution par exécution, et identifié où le simulateur était trop optimiste.",
+    "feat.write": "Présentation et résultats",
+    "feat.pdf": "Mémoire (PDF, en anglais)",
+    "tabs.aria": "Figures du mémoire de master",
+    "vid.label": "Le projet vu par le laboratoire",
+    "vid.title": "Intelligence fédérée entre cloud, edge et extreme edge",
+    "vid.p": "Le MOSAIC Lab de la Ruhr-Universität Bochum présente l’idée derrière le projet : à quoi il sert et pour qui, plutôt que son fonctionnement technique.",
+    "vid.yt": "Voir sur YouTube",
+    "vid.aria": "Lire la vidéo du MOSAIC Lab",
+    "proj.title": "Autres projets",
+    "proj.sub": "Projets de cours, en équipe et en freelance des deux dernières années.",
+    "proj.aria": "Filtrer les projets",
+    "exp.title": "Expérience et formation",
+    "exp.col": "Expérience",
+    "edu.col": "Formation",
+    "next.h": "Stage de fin d’études en IA / ML",
+    "next.org": "Ouverte aux propositions",
+    "next.when": "À partir de début mars 2027",
+    "rub.h": "Stagiaire de recherche en IA, apprentissage par renforcement",
+    "rub.org": "Ruhr-Universität Bochum, Allemagne · Erasmus+",
+    "rub.when": "2025–2026 · mémoire de master du diplôme d’ingénieur de l’ESI",
+    "rub.l1": "Conception d’un orchestrateur MaskablePPO pour des services d’inférence IA sur un cluster Kubernetes edge.",
+    "rub.l2": "Simulateur calibré sur le matériel et 48 expériences sur des cartes NVIDIA Jetson.",
+    "tura.h": "Développeuse IA, freelance",
+    "tura.org": "TuraLabs avec Qamia · à distance",
+    "tura.when": "Juin–septembre 2025",
+    "tura.l1": "Plateforme LLM multi-agents avec recherche documentaire (RAG), éditeur de code partagé et tests générés.",
+    "nyu.h": "Stagiaire de recherche en deep learning",
+    "nyu.org": "New York University Abu Dhabi · à distance",
+    "nyu.when": "Juillet–octobre 2024",
+    "nyu.l1": "Expérimentation de modèles de prédiction de performance pour le modèle de coût du compilateur Tiramisu.",
+    "lyon.h": "Master Informatique, Data and Intelligence for Smart Systems",
+    "esi.h": "Diplôme d’ingénieur en informatique",
+    "esi.org": "ESI Alger",
+    "bsu.h": "Échange Global UGRAD, IA et bases de données",
+    "bsu.org": "Ball State University, États-Unis",
+    "bsu.when": "Printemps 2024 · GPA 3,83/4",
+    "skills.title": "Compétences",
+    "skills.lang": "<b style=\"color:var(--navy)\">Langues :</b> arabe (langue maternelle), français (avancé), anglais (avancé).",
+    "contact.p": "LinkedIn est le moyen le plus rapide de me joindre.",
+    "contact.btn": "M’écrire sur LinkedIn",
+    "foot.upd": "Mis à jour en décembre 2026"
+  };
+  /* French spacing: a non-breaking space before : ; ? ! */
+  const nb = s => s.replace(/ ([:;?!])/g, " $1");
+
+  const UI = {
+    en: {title: "Mahdia Toubal portfolio", all: "All", details: "Details",
+         th: {llm: "LLMs and agents", rl: "Reinforcement learning", data: "Data", cv: "Computer vision"},
+         sk: ["Machine learning", "LLMs and agents", "Data", "Infrastructure"], mas: "Multi-agent systems",
+         chart: "Pickups by hour of day, peaking at 18:00", hr: i => String(i).padStart(2, "0") + ":00",
+         pick: v => (v / 1e6).toFixed(2) + " million pickups",
+         vid: "MOSAIC Lab: Federated intelligence across the cloud, edge and extreme edge"},
+    fr: {title: "Mahdia Toubal, portfolio", all: "Tous", details: "Détails",
+         th: {llm: "LLM et agents", rl: "Apprentissage par renforcement", data: "Données", cv: "Vision par ordinateur"},
+         sk: ["Machine learning", "LLM et agents", "Données", "Infrastructure"], mas: "Systèmes multi-agents",
+         chart: "Prises en charge par heure de la journée, pic à 18 h", hr: i => i + " h",
+         pick: v => (v / 1e6).toFixed(2).replace(".", ",") + " millions de prises en charge",
+         vid: "MOSAIC Lab : intelligence fédérée entre cloud, edge et extreme edge"}
+  };
+
   /* thesis figures */
   const FIG = [
-    ["Architecture", "figures/architecture.png", 1536, 1024, "Where the policy sits: on the near-edge control host, deciding for one site, with telemetry from the worker boards."],
-    ["Simulation vs hardware", "figures/sim-vs-hardware.png", 1300, 857, "Predicted versus measured reward per policy and workload. Most points sit below the diagonal: the simulator was optimistic, mainly because of cold image pulls."],
-    ["Training", "figures/training.png", 1395, 533, "PPO training and validation reward across eight independently trained seeds, over 12 million transitions."]
+    {src: "figures/architecture.png", w: 1536, h: 1024,
+     en: ["Architecture", "Where the policy sits: on the near-edge control host, deciding for one site, with telemetry from the worker boards."],
+     fr: ["Architecture", "Où se place la politique : sur l’hôte de contrôle near-edge, qui décide pour un site, avec la télémétrie des cartes de calcul."]},
+    {src: "figures/sim-vs-hardware.png", w: 1300, h: 857,
+     en: ["Simulation vs hardware", "Predicted versus measured reward per policy and workload. Most points sit below the diagonal: the simulator was optimistic, mainly because of cold image pulls."],
+     fr: ["Simulation vs matériel", "Récompense prédite et mesurée par politique et par charge. La plupart des points sont sous la diagonale : le simulateur était optimiste, surtout à cause du téléchargement des images de conteneurs au premier démarrage."]},
+    {src: "figures/training.png", w: 1395, h: 533,
+     en: ["Training", "PPO training and validation reward across eight independently trained seeds, over 12 million transitions."],
+     fr: ["Entraînement", "Récompense PPO en entraînement et en validation pour huit graines aléatoires indépendantes, sur 12 millions de transitions."]}
   ];
+
+  /* projects */
+  const P = [
+    {th: ["llm"], stack: ["PyTorch", "Transformers", "PEFT / LoRA", "FAISS"], urls: ["https://github.com/miaa-T/MLTA"],
+     en: {when: "Lyon 1 · 2026, in progress", title: "Where does forgetting live in LLM fine-tuning?",
+          sum: "Team project of three. We fine-tune Qwen2.5-1.5B-Instruct on medical questions with LoRA and measure how much general ability it loses.",
+          more: ["Mitigations compared: replay of general data, model merging, and retrieval (RAG) instead of training.", "Layer-level analysis: attention versus MLP, lower versus upper layers.", "Evaluation with lm-evaluation-harness on general benchmarks."], lk: ["Code"]},
+     fr: {when: "Lyon 1 · 2026, en cours", title: "Où se loge l’oubli lors du fine-tuning d’un LLM ?",
+          sum: "Projet en équipe de trois. Nous affinons Qwen2.5-1.5B-Instruct sur des questions médicales avec LoRA et mesurons la part de capacités générales perdue.",
+          more: ["Méthodes d’atténuation comparées : rejeu de données générales, fusion de modèles, et recherche documentaire (RAG) à la place de l’entraînement.", "Analyse par couche : attention contre MLP, couches basses contre couches hautes.", "Évaluation avec lm-evaluation-harness sur des benchmarks généraux."], lk: ["Code"]}},
+    {th: ["llm"], stack: ["Claude API", "RAG", "TypeScript", "React", "Node.js"], urls: ["https://github.com/miaa-T/LLMsChat", "https://github.com/miaa-T/EXPLLMS"],
+     en: {when: "Freelance · 2025", title: "Multi-agent LLM workspace",
+          sum: "Specialised LLM agents (architect, developers, tester, summariser) debate a research question, then propose code into a shared editor.",
+          more: ["Retrieval over project context (RAG).", "Git versioning inside the browser and generated unit tests.", "Built for TuraLabs with Qamia."], lk: ["Research council", "Code workspace"]},
+     fr: {when: "Freelance · 2025", title: "Espace de travail LLM multi-agents",
+          sum: "Des agents LLM spécialisés (architecte, développeurs, testeur, synthèse) débattent d’une question de recherche, puis proposent du code dans un éditeur partagé.",
+          more: ["Recherche dans le contexte du projet (RAG).", "Versionnage Git dans le navigateur et tests unitaires générés.", "Réalisé pour TuraLabs avec Qamia."], lk: ["Conseil de recherche", "Espace de code"]}},
+    {th: ["data"], chart: true, stack: ["PySpark", "Spark SQL", "Kafka", "Docker"], urls: ["https://github.com/miaa-T/nyc-taxi-volume"],
+     en: {when: "Lyon 1 · 2026", title: "NYC taxi demand with Spark, batch and streaming",
+          sum: "A PySpark pipeline over 119 million yellow-taxi trips (2022–2024), extended to streaming with Kafka and Spark Structured Streaming.",
+          more: ["Cleaning, validation, zone joins and demand by zone, hour and weekday.", "Streaming replay with 15-minute windows, watermarks and deduplication to flag zones above their historical average.", "Busiest hour over three years: 18:00, with 8.46 million pickups."], lk: ["Code and report"]},
+     fr: {when: "Lyon 1 · 2026", title: "Demande de taxis à New York avec Spark, en batch et en streaming",
+          sum: "Un pipeline PySpark sur 119 millions de courses de taxis jaunes (2022–2024), étendu au streaming avec Kafka et Spark Structured Streaming.",
+          more: ["Nettoyage, validation, jointure des zones et demande par zone, heure et jour de la semaine.", "Rejeu en streaming avec fenêtres de 15 minutes, watermarks et déduplication pour repérer les zones au-dessus de leur moyenne historique.", "Heure la plus chargée sur trois ans : 18 h, avec 8,46 millions de prises en charge."], lk: ["Code et rapport"]}},
+    {th: ["rl", "llm"], stack: ["Stable-Baselines3", "Prophet", "Claude API", "FastAPI"], urls: [],
+     en: {when: "ESI Algiers · 2026", title: "Climate questions answered by an RL agent and an LLM",
+          sum: "An LLM turns a question about the Algiers climate into a structured task; a PPO agent picks which tools to run, and the LLM writes the answer.",
+          more: ["Tools: Prophet forecasts of temperature and evapotranspiration, statistics, charts, a report.", "Served through FastAPI and a Streamlit interface."], lk: []},
+     fr: {when: "ESI Alger · 2026", title: "Questions climatiques : un agent RL et un LLM",
+          sum: "Un LLM transforme une question sur le climat d’Alger en tâche structurée ; un agent PPO choisit les outils à lancer, puis le LLM rédige la réponse.",
+          more: ["Outils : prévisions Prophet de la température et de l’évapotranspiration, statistiques, graphiques, rapport.", "Servi via FastAPI et une interface Streamlit."], lk: []}},
+    {th: ["cv"], stack: ["OpenCV", "YOLOv8", "Kotlin", "MQTT"], urls: [],
+     en: {when: "ESI Algiers · 2025", title: "IRCHAD: indoor navigation for visually impaired people",
+          sum: "Team project: floor plans extracted with OpenCV, obstacle detection with YOLOv8, and voice and haptic guidance in an Android app.",
+          more: ["IoT sensors (ESP32) communicating over MQTT.", "Service-oriented architecture with Kotlin, Next.js and PostgreSQL."], lk: []},
+     fr: {when: "ESI Alger · 2025", title: "IRCHAD : navigation intérieure pour personnes malvoyantes",
+          sum: "Projet en équipe : plans extraits avec OpenCV, détection d’obstacles avec YOLOv8, et guidage vocal et haptique dans une application Android.",
+          more: ["Capteurs IoT (ESP32) qui communiquent via MQTT.", "Architecture orientée services avec Kotlin, Next.js et PostgreSQL."], lk: []}},
+    {th: ["data"], stack: ["Oracle ML", "SQL", "PL/SQL"], urls: ["https://github.com/miaa-T/Oracle-Based-Machine-Learning-for-Health-Prediction"],
+     en: {when: "ESI Algiers · 2025", title: "Diabetes prediction inside an Oracle database",
+          sum: "A classification model built, trained and evaluated directly in Oracle Autonomous Database with Oracle Machine Learning and PL/SQL.",
+          more: ["Covers the full pipeline: data setup, model creation, testing and performance analysis."], lk: ["Code"]},
+     fr: {when: "ESI Alger · 2025", title: "Prédiction du diabète dans une base Oracle",
+          sum: "Un modèle de classification construit, entraîné et évalué directement dans Oracle Autonomous Database avec Oracle Machine Learning et PL/SQL.",
+          more: ["Couvre tout le pipeline : préparation des données, création du modèle, tests et analyse des performances."], lk: ["Code"]}}
+  ];
+  const hours = [3383411,2229851,1471525,971169,681496,742916,1734058,3317898,4525660,5049150,5491907,5965952,6481818,6683486,7159191,7360770,7394192,8062739,8457664,7548235,6700421,6660509,6160624,4883739];
+  const hmax = Math.max(...hours);
+
+  /* skills */
+  const SK = [
+    ["Python", "PyTorch", "TensorFlow", "scikit-learn", "Hugging Face Transformers", "PEFT / LoRA", "Stable-Baselines3", "OpenCV", "YOLOv8"],
+    ["RAG", "FAISS", "LangChain", "LangGraph", "@mas", "Claude API"],
+    ["SQL", "pandas", "NumPy", "Apache Spark", "Kafka", "Prophet", "R", "PostgreSQL", "MongoDB"],
+    ["Docker", "Kubernetes", "Prometheus", "NVIDIA Jetson", "AWS", "FastAPI", "Linux", "Git"]
+  ];
+
   const tabs = document.getElementById("tabs"), img = document.getElementById("figimg"), cap = document.getElementById("figcap");
-  tabs.innerHTML = FIG.map((f, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${f[0]}</button>`).join("");
-  const show = i => {
-    const f = FIG[i];
-    img.src = f[1]; img.width = f[2]; img.height = f[3]; img.alt = f[4]; cap.textContent = f[4];
+  const cards = document.getElementById("cards"), filters = document.getElementById("filters");
+  let lang = "en", fig = 0, filt = "all";
+  const tx = s => lang === "fr" ? nb(s) : s;
+
+  const showFig = i => {
+    fig = i; const f = FIG[i], t = tx(f[lang][1]);
+    img.src = f.src; img.width = f.w; img.height = f.h; img.alt = t; cap.textContent = t;
     tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.i == i));
   };
-  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
-  show(0);
+  const renderTabs = () => {
+    tabs.innerHTML = FIG.map((f, i) => `<button role="tab" aria-selected="${i === fig}" data-i="${i}">${f[lang][0]}</button>`).join("");
+    showFig(fig);
+  };
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showFig(+b.dataset.i); });
+
+  const applyFilter = () => {
+    filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === filt));
+    cards.querySelectorAll(".card").forEach(c => c.hidden = filt !== "all" && !c.dataset.th.split(" ").includes(filt));
+  };
+  const renderProjects = () => {
+    const u = UI[lang];
+    const chart = `<div class="hours" role="img" aria-label="${tx(u.chart)}">${hours.map((v, i) => `<i class="${v === hmax ? "pk" : ""}" style="height:${(v / hmax * 100).toFixed(1)}%" title="${u.hr(i)} · ${u.pick(v)}"></i>`).join("")}</div><div class="axis"><span>${u.hr(0)}</span><span>${u.hr(12)}</span><span>${u.hr(23)}</span></div>`;
+    cards.innerHTML = P.map(p => { const c = p[lang]; return `<article class="card" data-th="${p.th.join(" ")}">
+    <div class="top"><em>${u.th[p.th[0]]}</em><span>${c.when}</span></div>
+    <h3>${tx(c.title)}</h3><p>${tx(c.sum)}</p>
+    <ul class="chips">${p.stack.map(s => `<li>${s}</li>`).join("")}</ul>
+    <details><summary>${u.details}</summary><ul>${c.more.map(m => `<li>${tx(m)}</li>`).join("")}</ul>${p.chart ? chart : ""}</details>
+    ${p.urls.length ? `<div class="links">${p.urls.map((url, i) => `<a href="${url}">${c.lk[i]} →</a>`).join("")}</div>` : ""}
+  </article>`; }).join("");
+    filters.innerHTML = [["all", u.all], ...Object.entries(u.th)].map(([k, l]) => `<button data-f="${k}" aria-pressed="false">${l}</button>`).join("");
+    applyFilter();
+  };
+  filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filt = b.dataset.f; applyFilter(); } });
+
+  const renderSkills = () => {
+    const u = UI[lang];
+    document.getElementById("skillgrid").innerHTML = SK.map((xs, i) => `<div><h3>${u.sk[i]}</h3><ul class="chips">${xs.map(x => `<li>${x === "@mas" ? u.mas : x}</li>`).join("")}</ul></div>`).join("");
+  };
+
+  /* language switch: English is in the HTML, French comes from FR */
+  const T = [...document.querySelectorAll("[data-i18n]")];
+  T.forEach(n => n.dataset.en = n.innerHTML);
+  const TA = [...document.querySelectorAll("[data-i18n-attr]")];
+  TA.forEach(n => n.dataset.enAttr = n.getAttribute(n.dataset.i18nAttr.split(":")[0]));
+  const setLang = l => {
+    lang = l; const fr = l === "fr";
+    document.documentElement.lang = l;
+    document.title = UI[l].title;
+    T.forEach(n => n.innerHTML = fr ? nb(FR[n.dataset.i18n]) : n.dataset.en);
+    TA.forEach(n => { const [a, k] = n.dataset.i18nAttr.split(":"); n.setAttribute(a, fr ? nb(FR[k]) : n.dataset.enAttr); });
+    document.querySelectorAll(".lsw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+    renderTabs(); renderProjects(); renderSkills();
+  };
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  const q = new URLSearchParams(location.search).get("lang");
+  const browser = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  setLang(q === "fr" || q === "en" ? q : saved === "fr" || saved === "en" ? saved : browser.startsWith("fr") ? "fr" : "en");
+  document.querySelector(".lsw").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.dataset.l === lang) return;
+    setLang(b.dataset.l);
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    try { const url = new URL(location.href); url.searchParams.set("lang", lang); history.replaceState(null, "", url); } catch (e) {}
+  });
 
   /* lab video: load the player only when asked */
   const player = document.getElementById("player");
   player.addEventListener("click", () => {
-    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/4ZqK7F8nYu4?autoplay=1&rel=0" title="MOSAIC Lab: Federated intelligence across the cloud, edge and extreme edge" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/4ZqK7F8nYu4?autoplay=1&rel=0" title="${UI[lang].vid}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   }, {once: true});
-
-  /* projects */
-  const TH = {llm: "LLMs and agents", rl: "Reinforcement learning", data: "Data", cv: "Computer vision"};
-  const P = [
-    {th: ["llm"], tag: "LLMs and agents", when: "Lyon 1 · 2026, in progress", title: "Where does forgetting live in LLM fine-tuning?",
-     sum: "Team project of three. We fine-tune Qwen2.5-1.5B-Instruct on medical questions with LoRA and measure how much general ability it loses.",
-     more: ["Mitigations compared: replay of general data, model merging, and retrieval (RAG) instead of training.", "Layer-level analysis: attention versus MLP, lower versus upper layers.", "Evaluation with lm-evaluation-harness on general benchmarks."],
-     stack: ["PyTorch", "Transformers", "PEFT / LoRA", "FAISS"], links: [["Code", "https://github.com/miaa-T/MLTA"]]},
-    {th: ["llm"], tag: "LLMs and agents", when: "Freelance · 2025", title: "Multi-agent LLM workspace",
-     sum: "Specialised LLM agents (architect, developers, tester, summariser) debate a research question, then propose code into a shared editor.",
-     more: ["Retrieval over project context (RAG).", "Git versioning inside the browser and generated unit tests.", "Built for TuraLabs with Qamia."],
-     stack: ["Claude API", "RAG", "TypeScript", "React", "Node.js"], links: [["Research council", "https://github.com/miaa-T/LLMsChat"], ["Code workspace", "https://github.com/miaa-T/EXPLLMS"]]},
-    {th: ["data"], tag: "Data", when: "Lyon 1 · 2026", title: "NYC taxi demand with Spark, batch and streaming",
-     sum: "A PySpark pipeline over 119 million yellow-taxi trips (2022–2024), extended to streaming with Kafka and Spark Structured Streaming.",
-     more: ["Cleaning, validation, zone joins and demand by zone, hour and weekday.", "Streaming replay with 15-minute windows, watermarks and deduplication to flag zones above their historical average.", "Busiest hour over three years: 18:00, with 8.46 million pickups."],
-     chart: true, stack: ["PySpark", "Spark SQL", "Kafka", "Docker"], links: [["Code and report", "https://github.com/miaa-T/nyc-taxi-volume"]]},
-    {th: ["rl", "llm"], tag: "Reinforcement learning", when: "ESI Algiers · 2026", title: "Climate questions answered by an RL agent and an LLM",
-     sum: "An LLM turns a question about the Algiers climate into a structured task; a PPO agent picks which tools to run, and the LLM writes the answer.",
-     more: ["Tools: Prophet forecasts of temperature and evapotranspiration, statistics, charts, a report.", "Served through FastAPI and a Streamlit interface."],
-     stack: ["Stable-Baselines3", "Prophet", "Claude API", "FastAPI"], links: []},
-    {th: ["cv"], tag: "Computer vision", when: "ESI Algiers · 2025", title: "IRCHAD: indoor navigation for visually impaired people",
-     sum: "Team project: floor plans extracted with OpenCV, obstacle detection with YOLOv8, and voice and haptic guidance in an Android app.",
-     more: ["IoT sensors (ESP32) communicating over MQTT.", "Service-oriented architecture with Kotlin, Next.js and PostgreSQL."],
-     stack: ["OpenCV", "YOLOv8", "Kotlin", "MQTT"], links: []},
-    {th: ["data"], tag: "Data", when: "ESI Algiers · 2025", title: "Diabetes prediction inside an Oracle database",
-     sum: "A classification model built, trained and evaluated directly in Oracle Autonomous Database with Oracle Machine Learning and PL/SQL.",
-     more: ["Covers the full pipeline: data setup, model creation, testing and performance analysis."],
-     stack: ["Oracle ML", "SQL", "PL/SQL"], links: [["Code", "https://github.com/miaa-T/Oracle-Based-Machine-Learning-for-Health-Prediction"]]}
-  ];
-  const hours = [3383411,2229851,1471525,971169,681496,742916,1734058,3317898,4525660,5049150,5491907,5965952,6481818,6683486,7159191,7360770,7394192,8062739,8457664,7548235,6700421,6660509,6160624,4883739];
-  const hmax = Math.max(...hours);
-  const chart = `<div class="hours" role="img" aria-label="Pickups by hour of day, peaking at 18:00">${hours.map((v, i) => `<i class="${v === hmax ? "pk" : ""}" style="height:${(v / hmax * 100).toFixed(1)}%" title="${String(i).padStart(2, "0")}:00 · ${(v / 1e6).toFixed(2)} million pickups"></i>`).join("")}</div><div class="axis"><span>00:00</span><span>12:00</span><span>23:00</span></div>`;
-  const cards = document.getElementById("cards");
-  cards.innerHTML = P.map(p => `<article class="card" data-th="${p.th.join(" ")}">
-    <div class="top"><em>${p.tag}</em><span>${p.when}</span></div>
-    <h3>${p.title}</h3><p>${p.sum}</p>
-    <ul class="chips">${p.stack.map(s => `<li>${s}</li>`).join("")}</ul>
-    <details><summary>Details</summary><ul>${p.more.map(m => `<li>${m}</li>`).join("")}</ul>${p.chart ? chart : ""}</details>
-    ${p.links.length ? `<div class="links">${p.links.map(([l, u]) => `<a href="${u}">${l} →</a>`).join("")}</div>` : ""}
-  </article>`).join("");
-  const filters = document.getElementById("filters");
-  filters.innerHTML = [["all", "All"], ...Object.entries(TH)].map(([k, l], i) => `<button data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join("");
-  filters.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    cards.querySelectorAll(".card").forEach(c => c.hidden = b.dataset.f !== "all" && !c.dataset.th.split(" ").includes(b.dataset.f));
-  });
-
-  /* skills */
-  const SK = [
-    ["Machine learning", ["Python", "PyTorch", "TensorFlow", "scikit-learn", "Hugging Face Transformers", "PEFT / LoRA", "Stable-Baselines3", "OpenCV", "YOLOv8"]],
-    ["LLMs and agents", ["RAG", "FAISS", "LangChain", "LangGraph", "Multi-agent systems", "Claude API"]],
-    ["Data", ["SQL", "pandas", "NumPy", "Apache Spark", "Kafka", "Prophet", "R", "PostgreSQL", "MongoDB"]],
-    ["Infrastructure", ["Docker", "Kubernetes", "Prometheus", "NVIDIA Jetson", "AWS", "FastAPI", "Linux", "Git"]]
-  ];
-  document.getElementById("skillgrid").innerHTML = SK.map(([h, xs]) => `<div><h3>${h}</h3><ul class="chips">${xs.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
 
   /* highlight the section in view */
   const navLinks = [...document.querySelectorAll("nav .links a")];
