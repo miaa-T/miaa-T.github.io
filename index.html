@@ -67,10 +67,11 @@ nav .links a:hover,nav .links a.on{color:var(--navy);border-bottom-color:var(--t
 .featured .label{color:#7fd0d5}
 .featured p{color:var(--band-mute)}
 .featured .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);margin-top:28px;align-items:start}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 26px}
-.stats div{border-top:2px solid #7fd0d5;padding-top:10px}
-.stats b{display:block;font-size:30px;font-weight:700;color:#fff;line-height:1.1}
-.stats span{font-size:14px;color:var(--band-mute)}
+.points{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:14px}
+.points li{border-left:2px solid #7fd0d5;padding-left:14px}
+.points b{display:block;color:#fff;font-weight:600}
+.points span{font-size:15px;color:var(--band-mute)}
+.featured a:not(.btn){color:#7fd0d5}
 .featured .btn{border-color:#fff;color:#fff}
 .featured .btn:hover{background:rgb(255 255 255/.1)}
 .featured .btn.solid{background:#fff;color:#17324d}
@@ -141,8 +142,8 @@ footer{background:var(--band);color:var(--band-mute);font-size:14px;border-top:1
 footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 @media(max-width:900px){.hero .wrap,.featured .grid2,.video,.cv{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;justify-self:start;max-width:150px}.portrait img{aspect-ratio:1;border-radius:50%;object-position:50% 12%}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.stats b{font-size:24px}}
-@media(max-width:420px){.skills{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:420px){.skills{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -184,14 +185,13 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
   <h2>Reinforcement-learning orchestration of AI services on edge hardware</h2>
   <div class="grid2">
     <div>
-      <p>An edge cluster runs four inference services (face, object, heat-anomaly and baby-cry detection), each in a light, medium and heavy model variant. Demand changes, boards fail, and heavier variants need more memory or a GPU.</p>
-      <p>I built a MaskablePPO policy that decides where each service runs, which variant it uses, and when a migration is worth the interruption. Hard constraints such as memory, GPU and keeping personal data off the cloud sit in an action mask, not in the reward. The simulator and the live Kubernetes cluster share one decision interface, so the same policy runs on both.</p>
-      <div class="stats">
-        <div><b>+6%</b><span>reward over the best heuristic in simulation</span></div>
-        <div><b>48</b><span>runs on a cluster of 5 NVIDIA Jetson boards</span></div>
-        <div><b>97</b><span>actions per decision, two thirds masked</span></div>
-      </div>
-      <p>On hardware, the simulator proved optimistic in 38 of 48 runs, mostly because of cold image pulls. The write-up covers what I would change next.</p>
+      <p>An edge cluster runs four AI services (face, object, heat-anomaly and baby-cry detection), each available as a light, medium or heavy model. Demand shifts and boards fail, so something has to keep deciding where each service runs.</p>
+      <p>I built a reinforcement-learning controller (MaskablePPO) that makes those calls: where each service runs, which model size it uses, and when moving it is worth the interruption. Hard limits such as memory, GPU and keeping personal data off the cloud are enforced by an action mask, so the policy never picks an invalid move.</p>
+      <ul class="points">
+        <li><b>Runs on real hardware</b><span>Deployed on a Kubernetes (K3s) cluster of five NVIDIA Jetson boards, not only in simulation.</span></li>
+        <li><b>One policy for simulation and the cluster</b><span>Both share the same decision interface, so nothing is rewritten for deployment.</span></li>
+        <li><b>Checked against reality</b><span>I compared simulated and measured results run by run and traced where the simulator was too optimistic.</span></li>
+      </ul>
       <div class="btns">
         <a class="btn solid" href="https://github.com/miaa-T/rl-edge-orchestration">Write-up and results</a>
         <a class="btn" href="https://github.com/miaa-T/rl-edge-orchestration/blob/main/docs/dissertation.pdf">Dissertation (PDF)</a>
@@ -207,6 +207,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
       <span class="label">Context from the lab</span>
       <h3>Federated intelligence across the cloud, edge and extreme edge</h3>
       <p>MOSAIC Lab at Ruhr University Bochum presents the idea behind the project: what it is for and who would use it, rather than how it works.</p>
+      <p><a href="https://www.youtube.com/watch?v=4ZqK7F8nYu4">Watch on YouTube</a></p>
     </div>
     <button class="player" id="player" aria-label="Play the MOSAIC Lab video">
       <img src="https://i.ytimg.com/vi/4ZqK7F8nYu4/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
@@ -285,7 +286,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
   /* lab video: load the player only when asked */
   const player = document.getElementById("player");
   player.addEventListener("click", () => {
-    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/4ZqK7F8nYu4?autoplay=1&rel=0" title="MOSAIC Lab: Federated intelligence across the cloud, edge and extreme edge" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/4ZqK7F8nYu4?autoplay=1&rel=0" title="MOSAIC Lab: Federated intelligence across the cloud, edge and extreme edge" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
   }, {once: true});
 
   /* projects */
